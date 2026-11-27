@@ -1,0 +1,242 @@
+{
+  "units": "mm",
+  "params": {
+    "length": 86.0,
+    "width": 54.0,
+    "height": 26.0,
+    "wall": 2.2,
+    "corner_r": 10.0,
+    "bottom_fillet": 3.0,
+    "base_t": 3.5,
+    "lip_h": 2.0,
+    "clearance": 0.25,
+    "sensor_x": 20.0,
+    "sensor_window_d": 10.4,
+    "sensor_tilt_deg": 15.0,
+    "pir_x": -18.0,
+    "pir_lens_d": 11.0,
+    "led_d": 3.2,
+    "button_d": 14.0,
+    "vent_count": 5,
+    "vent_w": 2.0,
+    "vent_h": 12.0,
+    "usb_w": 9.6,
+    "usb_h": 3.6,
+    "battery_door_w": 50.0,
+    "battery_door_h": 15.0,
+    "adhesive_pad_l": 60.0,
+    "adhesive_pad_w": 36.0,
+    "adhesive_recess": 0.8
+  },
+  "parts": [
+    {
+      "id": "base",
+      "file": "base.stl",
+      "color": "#d8cfc0",
+      "explode": [
+        0,
+        0,
+        46
+      ],
+      "bom": [
+        "mount"
+      ],
+      "label": "Adhesive tilt base",
+      "role": "Sticks under the range hood with a heat-rated pad. The device clicks into it at a set angle and slides out for battery swaps, no tools.",
+      "bbox_mm": [
+        86.0,
+        54.0,
+        5.5
+      ]
+    },
+    {
+      "id": "pcb",
+      "file": "pcb.stl",
+      "color": "#2f6b5f",
+      "explode": [
+        0,
+        0,
+        24
+      ],
+      "bom": [
+        "mcu",
+        "ldo",
+        "boost",
+        "power_path",
+        "usb_c",
+        "passives",
+        "pcb",
+        "assembly"
+      ],
+      "label": "Main board",
+      "role": "ESP32-C3 Wi-Fi module running the shared detector, plus power: USB-C in, 3.3 V regulator and battery switchover.",
+      "bbox_mm": [
+        78.7,
+        44.0,
+        12.3
+      ]
+    },
+    {
+      "id": "buzzer",
+      "file": "buzzer.stl",
+      "color": "#3a3129",
+      "explode": [
+        0,
+        0,
+        34
+      ],
+      "bom": [
+        "buzzer"
+      ],
+      "label": "Chime",
+      "role": "A small piezo for the gentle kitchen chime. It stops after 10 minutes and leaves the light blinking.",
+      "bbox_mm": [
+        12.0,
+        12.0,
+        6.0
+      ]
+    },
+    {
+      "id": "batteries",
+      "file": "batteries.stl",
+      "color": "#c9a66b",
+      "explode": [
+        0,
+        -34,
+        6
+      ],
+      "bom": [
+        "batteries",
+        "batt_holder"
+      ],
+      "label": "Backup batteries",
+      "role": "2\u00d7AAA alkaline cells keep StillHot running in a power cut or when unplugged. No lithium cell above a stove.",
+      "bbox_mm": [
+        44.5,
+        10.5,
+        16.1
+      ]
+    },
+    {
+      "id": "battery_door",
+      "file": "battery_door.stl",
+      "color": "#efe8dc",
+      "explode": [
+        0,
+        -52,
+        0
+      ],
+      "bom": [
+        "batt_holder"
+      ],
+      "label": "Battery door",
+      "role": "Snap-fit door on the back, opened by hand.",
+      "bbox_mm": [
+        49.5,
+        3.4,
+        14.5
+      ]
+    },
+    {
+      "id": "shell",
+      "file": "shell.stl",
+      "color": "#f4efe7",
+      "explode": [
+        0,
+        0,
+        0
+      ],
+      "bom": [
+        "enclosure",
+        "gasket"
+      ],
+      "label": "Shell",
+      "role": "The body facing the cooktop: an angled sensor window, PIR lens opening, side vents for heat and a front button.",
+      "bbox_mm": [
+        86.0,
+        54.0,
+        22.5
+      ]
+    },
+    {
+      "id": "sensor",
+      "file": "sensor.stl",
+      "color": "#8a8f98",
+      "explode": [
+        0,
+        0,
+        -26
+      ],
+      "bom": [
+        "ir_sensor"
+      ],
+      "label": "IR temperature sensor",
+      "role": "A single-pixel infrared thermometer (MLX90614-class, 35\u00b0 view) that reads the cooktop's heat from above, tilted toward the burners.",
+      "bbox_mm": [
+        10.8,
+        11.3,
+        8.9
+      ]
+    },
+    {
+      "id": "pir",
+      "file": "pir.stl",
+      "color": "#fbfaf7",
+      "explode": [
+        0,
+        0,
+        -26
+      ],
+      "bom": [
+        "pir"
+      ],
+      "label": "Motion sensor",
+      "role": "PIR motion sensor behind a Fresnel lens: notices someone moving in the kitchen. No camera.",
+      "bbox_mm": [
+        10.2,
+        10.2,
+        10.5
+      ]
+    },
+    {
+      "id": "light_pipe",
+      "file": "light_pipe.stl",
+      "color": "#9be0d6",
+      "explode": [
+        0,
+        0,
+        -20
+      ],
+      "bom": [
+        "led"
+      ],
+      "label": "Status light",
+      "role": "A light pipe from the bi-colour LED: calm green, amber while cooking, red blink when chiming.",
+      "bbox_mm": [
+        2.7,
+        2.7,
+        9.0
+      ]
+    },
+    {
+      "id": "button",
+      "file": "button.stl",
+      "color": "#1f5f5b",
+      "explode": [
+        0,
+        30,
+        0
+      ],
+      "bom": [
+        "button"
+      ],
+      "label": "\u201cI'm here\u201d button",
+      "role": "One big button on the front. Pressing it tells StillHot someone is in the kitchen.",
+      "bbox_mm": [
+        17.6,
+        7.2,
+        17.6
+      ]
+    }
+  ]
+}

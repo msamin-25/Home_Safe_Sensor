@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stillhot.example/schemas/command.schema.json",
+  "title": "StillHot command (stillhot/{device_id}/command, cloud → device)",
+  "type": "object",
+  "required": ["command", "issued_at"],
+  "additionalProperties": false,
+  "properties": {
+    "command": { "enum": ["acknowledge", "calling", "false_alarm", "test_alert", "identify"] },
+    "alert_id": { "type": ["integer", "null"] },
+    "issued_at": { "type": "string", "format": "date-time" },
+    "by": { "type": "string", "maxLength": 80 }
+  }
+}

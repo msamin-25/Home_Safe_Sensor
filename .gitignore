@@ -1,0 +1,34 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Tool caches, if any tool writes one inside the repo
+.cache/
+
+# Local data & secrets
+.data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.env
+firmware/secrets.json
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/storybook-static/
+frontend/test-results/
+frontend/playwright-report/
+
+# Generated CAD (built by `make enclosure`; web copies live in frontend/public/models)
+hardware/enclosure/out/
+
+.DS_Store

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stillhot.example/schemas/telemetry.schema.json",
+  "title": "StillHot telemetry (stillhot/{device_id}/telemetry)",
+  "description": "One detector sample, published every SAMPLE_PERIOD_S while awake. Raw telemetry is retained for 7 days.",
+  "type": "object",
+  "required": ["device_id", "seq", "t", "surface_c", "ambient_c", "presence", "state"],
+  "additionalProperties": false,
+  "properties": {
+    "device_id": { "type": "string", "pattern": "^[a-z0-9-]{4,64}$" },
+    "seq": { "type": "integer", "minimum": 0 },
+    "t": { "type": "integer", "minimum": 0, "description": "Device monotonic seconds" },
+    "ts": { "type": "string", "format": "date-time", "description": "Wall clock, if the device has NTP time" },
+    "surface_c": { "type": ["number", "null"] },
+    "ambient_c": { "type": ["number", "null"] },
+    "presence": { "type": "boolean" },
+    "button": { "type": "boolean" },
+    "state": { "$ref": "#/$defs/state" },
+    "slope": { "type": ["number", "null"] },
+    "absent_s": { "type": "integer" },
+    "battery_pct": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 },
+    "rssi": { "type": ["integer", "null"] }
+  },
+  "$defs": {
+    "state": {
+      "enum": ["IDLE", "HEATING", "COOKING_ATTENDED", "UNATTENDED_HOT", "LOCAL_ALERT", "FAMILY_ALERT", "ACKNOWLEDGED", "COOLING", "SENSOR_FAULT", "OFFLINE"]
+    }
+  }
+}

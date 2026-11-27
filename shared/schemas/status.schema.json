@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stillhot.example/schemas/status.schema.json",
+  "title": "StillHot status (stillhot/{device_id}/status, retained; also the MQTT last-will)",
+  "type": "object",
+  "required": ["device_id", "online"],
+  "additionalProperties": false,
+  "properties": {
+    "device_id": { "type": "string", "pattern": "^[a-z0-9-]{4,64}$" },
+    "online": { "type": "boolean" },
+    "boot_id": { "type": "string" },
+    "fw": { "type": "string" },
+    "detector_version": { "type": "string" },
+    "power": { "enum": ["usb", "battery"] },
+    "connectivity": { "enum": ["wifi", "lte-m"] },
+    "battery_pct": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 },
+    "rssi": { "type": ["integer", "null"] },
+    "uptime_s": { "type": "integer", "minimum": 0 },
+    "unplugged": { "type": "boolean", "description": "USB power removed while running on the backup cell" }
+  }
+}

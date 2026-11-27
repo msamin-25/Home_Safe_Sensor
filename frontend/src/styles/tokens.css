@@ -1,0 +1,127 @@
+/*
+ * StillHot design tokens — the single source for colour, type, space, radius
+ * and motion. Documented in Storybook (Design system / Tokens).
+ *
+ * Principles: calm, not alarming. Warm neutral base, one confident "heat"
+ * accent used sparingly as an amber → red ramp ONLY for escalating states.
+ * Every text/background pair below meets WCAG 2.2 AA (≥ 4.5:1), verified by
+ * axe in CI. State is never conveyed by colour alone (icon + label + colour).
+ */
+
+:root {
+  /* --- type ------------------------------------------------------------ */
+  --font-scale: 1; /* 1 | 1.15 | 1.3 — user text-size control; 200% browser zoom also works */
+  --font-sans: 'Atkinson Hyperlegible', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --text-base: 1rem; /* = 18px at scale 1 (html font-size) */
+  --leading: 1.55;
+
+  /* --- shape & space ---------------------------------------------------- */
+  --radius-sm: 0.5rem;
+  --radius: 0.875rem;
+  --radius-lg: 1.375rem;
+  --radius-full: 999px;
+  --target-min: 48px; /* touch targets */
+  --shadow-1: 0 1px 2px rgb(42 36 29 / 0.06), 0 2px 8px rgb(42 36 29 / 0.06);
+  --shadow-2: 0 2px 6px rgb(42 36 29 / 0.08), 0 12px 32px rgb(42 36 29 / 0.10);
+
+  /* --- motion (all state transitions < 250 ms) -------------------------- */
+  --motion-fast: 120ms;
+  --motion: 200ms;
+  --motion-slow: 240ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* --- colour: light theme ---------------------------------------------- */
+  --bg: #fbf8f3;
+  --surface: #ffffff;
+  --surface-2: #f4efe7;
+  --surface-3: #ebe3d6;
+  --border: #ddd2c1;
+  --border-strong: #b9ab95;
+  --text: #2a241d;
+  --text-muted: #5e5448;
+  --text-inverse: #fbf8f3;
+  --focus: #1f5f5b;
+
+  --primary: #1f5f5b; /* calm deep teal for actions */
+  --primary-hover: #174a47;
+  --primary-soft: #dcefeb;
+  --on-primary: #ffffff;
+
+  --ok: #2f6b3b;
+  --ok-soft: #e1f0e2;
+  --info: #2b5a8a;
+  --info-soft: #e1ebf6;
+  --muted: #5b6470;
+  --muted-soft: #e8eaee;
+
+  /* heat ramp — escalating states only */
+  --heat-1: #a14a08; /* cooking / warm */
+  --heat-1-soft: #fdf0d5;
+  --heat-2: #b03c0a; /* hot, no one around */
+  --heat-2-soft: #fde6d4;
+  --heat-3: #b42318; /* chiming in the kitchen */
+  --heat-3-soft: #fde3e0;
+  --heat-4: #8a1c15; /* family alerted */
+  --heat-4-soft: #fbd5d0;
+
+  --chart-surface: #a14a08;
+  --chart-ambient: #2b5a8a;
+  --chart-threshold: #8a7f72;
+  --chart-presence: #2f6b3b;
+  --chart-grid: #e7dfd2;
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #1a1612;
+  --surface: #231e19;
+  --surface-2: #2d2620;
+  --surface-3: #3a3129;
+  --border: #4a3f34;
+  --border-strong: #6d5f50;
+  --text: #f4eee6;
+  --text-muted: #cdbfae;
+  --text-inverse: #1a1612;
+  --focus: #8fd8cf;
+
+  --primary: #8fd8cf;
+  --primary-hover: #a9e3dc;
+  --primary-soft: #1f3a37;
+  --on-primary: #0f2a27;
+
+  --ok: #94d3a0;
+  --ok-soft: #1e3323;
+  --info: #9cc3ef;
+  --info-soft: #1d2b3b;
+  --muted: #b8c0cb;
+  --muted-soft: #2b2f35;
+
+  --heat-1: #f5c26b;
+  --heat-1-soft: #3a2a12;
+  --heat-2: #f7a46b;
+  --heat-2-soft: #3d2414;
+  --heat-3: #ff8f80;
+  --heat-3-soft: #432019;
+  --heat-4: #ffb3a8;
+  --heat-4-soft: #4d1d18;
+
+  --chart-surface: #f5c26b;
+  --chart-ambient: #9cc3ef;
+  --chart-threshold: #a39686;
+  --chart-presence: #94d3a0;
+  --chart-grid: #3a3129;
+
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-2: 0 8px 28px rgb(0 0 0 / 0.45);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion: 0ms;
+    --motion-slow: 0ms;
+  }
+}

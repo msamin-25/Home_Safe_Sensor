@@ -1,0 +1,1010 @@
+{
+ "schema": "stillhot.vector/1",
+ "id": "18-sensor-fault-during-alert",
+ "title": "Sensor fault during an alert",
+ "summary": "The sensor fails mid-alert. StillHot doesn't go silent; it tells the family straight away that it lost sight of the stove.",
+ "stove": "glass",
+ "sample_period_s": 10,
+ "config": {},
+ "world": [
+  {
+   "t": 0,
+   "person": "in",
+   "burners": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "pots": [
+    true,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "t": 60,
+   "burners": [
+    5,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "t": 420,
+   "person": "out"
+  },
+  {
+   "t": 1300,
+   "person": "in"
+  }
+ ],
+ "story": [
+  {
+   "t": 710,
+   "text": "Chime: hot and no one around."
+  },
+  {
+   "t": 800,
+   "text": "The sensor stops answering mid-alert (simulated fault)."
+  },
+  {
+   "t": 830,
+   "text": "StillHot can't see the stove, so it tells the family right away instead of going quiet."
+  },
+  {
+   "t": 1030,
+   "text": "Readings return. Still hot."
+  },
+  {
+   "t": 1060,
+   "text": "Still no one, so the alert restarts."
+  },
+  {
+   "t": 1310,
+   "text": "Yusuf is back. Resolved."
+  }
+ ],
+ "samples": [
+  {
+   "t": 0,
+   "surface_c": 22.0,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 10,
+   "surface_c": 22.0,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 20,
+   "surface_c": 22.0,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 30,
+   "surface_c": 22.0,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 40,
+   "surface_c": 22.0,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 50,
+   "surface_c": 22.0,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 60,
+   "surface_c": 22.0,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 70,
+   "surface_c": 25.7,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 80,
+   "surface_c": 29.3,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 90,
+   "surface_c": 33.0,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 100,
+   "surface_c": 36.7,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 110,
+   "surface_c": 40.3,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 120,
+   "surface_c": 44.0,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 130,
+   "surface_c": 47.7,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 140,
+   "surface_c": 51.3,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 150,
+   "surface_c": 55.0,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 160,
+   "surface_c": 58.7,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 170,
+   "surface_c": 62.3,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 180,
+   "surface_c": 66.0,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 190,
+   "surface_c": 69.7,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 200,
+   "surface_c": 73.3,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 210,
+   "surface_c": 77.0,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 220,
+   "surface_c": 80.7,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 230,
+   "surface_c": 84.3,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 240,
+   "surface_c": 88.0,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 250,
+   "surface_c": 91.7,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 260,
+   "surface_c": 95.3,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 270,
+   "surface_c": 99.0,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 280,
+   "surface_c": 102.7,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 290,
+   "surface_c": 106.3,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 300,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 310,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 320,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 330,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 340,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 350,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 360,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 370,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 380,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 390,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 400,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 410,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 420,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 430,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 440,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 450,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 460,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 470,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 480,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 490,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 500,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 510,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 520,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 530,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 540,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 550,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 560,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 570,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 580,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 590,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 600,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 610,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 620,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 630,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 640,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 650,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 660,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 670,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 680,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 690,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 700,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 710,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 720,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 730,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 740,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 750,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 760,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 770,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 780,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 790,
+   "surface_c": 110,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 800,
+   "surface_c": null,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 810,
+   "surface_c": null,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 820,
+   "surface_c": null,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 830,
+   "surface_c": null,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 840,
+   "surface_c": null,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 850,
+   "surface_c": null,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 860,
+   "surface_c": null,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 870,
+   "surface_c": null,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 880,
+   "surface_c": null,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 890,
+   "surface_c": null,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 900,
+   "surface_c": null,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 910,
+   "surface_c": null,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 920,
+   "surface_c": null,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 930,
+   "surface_c": null,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 940,
+   "surface_c": null,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 950,
+   "surface_c": null,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 960,
+   "surface_c": null,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 970,
+   "surface_c": null,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 980,
+   "surface_c": null,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 990,
+   "surface_c": null,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1000,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1010,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1020,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1030,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1040,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1050,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1060,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1070,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1080,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1090,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1100,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1110,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1120,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1130,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1140,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1150,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1160,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1170,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1180,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1190,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1200,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1210,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1220,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1230,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1240,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1250,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1260,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1270,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1280,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1290,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  },
+  {
+   "t": 1300,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 1310,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 1320,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 1330,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 1340,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 1350,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 1360,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 1370,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 1380,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 1390,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": true
+  },
+  {
+   "t": 1400,
+   "surface_c": 110.0,
+   "ambient_c": 22.0,
+   "presence": false
+  }
+ ],
+ "expect": {
+  "states": [
+   [
+    0,
+    "IDLE"
+   ],
+   [
+    130,
+    "HEATING"
+   ],
+   [
+    160,
+    "COOKING_ATTENDED"
+   ],
+   [
+    500,
+    "UNATTENDED_HOT"
+   ],
+   [
+    710,
+    "LOCAL_ALERT"
+   ],
+   [
+    830,
+    "SENSOR_FAULT"
+   ],
+   [
+    1030,
+    "HEATING"
+   ],
+   [
+    1060,
+    "LOCAL_ALERT"
+   ],
+   [
+    1240,
+    "FAMILY_ALERT"
+   ],
+   [
+    1310,
+    "COOKING_ATTENDED"
+   ]
+  ],
+  "actions": [
+   {
+    "t": 710,
+    "type": "local_alert_start"
+   },
+   {
+    "t": 830,
+    "type": "local_alert_stop"
+   },
+   {
+    "t": 830,
+    "type": "notify_fault",
+    "urgent": true
+   },
+   {
+    "t": 1060,
+    "type": "local_alert_start"
+   },
+   {
+    "t": 1240,
+    "type": "notify_primary"
+   },
+   {
+    "t": 1310,
+    "type": "local_alert_stop"
+   },
+   {
+    "t": 1310,
+    "type": "notify_resolved",
+    "by": "presence"
+   }
+  ],
+  "events": [
+   {
+    "t": 830,
+    "type": "sensor_fault"
+   },
+   {
+    "t": 1030,
+    "type": "sensor_recovered"
+   },
+   {
+    "t": 1310,
+    "type": "alert_resolved",
+    "by": "presence"
+   }
+  ]
+ },
+ "disclaimer": "Illustrative, fictional sensor trace for testing. Not field data."
+}

@@ -1,0 +1,196 @@
+/**
+ * /simulator — the Kitchen Simulator. Anyone can play with StillHot without
+ * owning hardware. Left: kitchen. Centre: charts + state machine. Right: a
+ * fictional family phone. Works fully offline (TS detector); with the backend
+ * running it switches to the real backend simulator over WebSocket.
+ */
+import { useEffect, useRef } from 'react';
+import { useSearchParams } from 'react-router';
+import { Badge, Button, Callout, Card, Icon, LiveRegion, SimulatedBadge } from '@/components/ui';
+import { storyStartMinutes } from '@/detection/vectors';
+import { backendAvailable } from '@/lib/api';
+import { mmss } from '@/lib/format';
+import { NEXT_STEP_LABEL, STATE_INFO } from '@/lib/states';
+import { FamilyPhone } from './components/FamilyPhone';
+import { KitchenControls } from './components/KitchenControls';
+import { KitchenScene } from './components/KitchenScene';
+import { SimControls } from './components/SimControls';
+import { StateDiagram } from './components/StateDiagram';
+import { TempChart } from './components/TempChart';
+import { useSim } from './engine/store';
+
+function useAnimationLoop() {
+  const running = useSim((s) => s.running);
+  useEffect(() => {
+    if (!running) return;
+    let raf = 0;
+    let last = performance.now();
+    const loop = (now: number) => {
+      useSim.getState().tick(now - last);
+      last = now;
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, [running]);
+}
+
+function EngineBadge() {
+  const engine = useSim((s) => s.engine);
+  const status = useSim((s) => s.remoteStatus);
+  const note = useSim((s) => s.remoteNote);
+  const { connectRemote, disconnectRemote } = useSim.getState();
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <SimulatedBadge />
+      {engine === 'remote' ? (
+        <Badge tone="primary" icon="wifi">
+          Running on the StillHot backend
+        </Badge>
+      ) : (
+        <Badge tone="neutral" icon="sparkle">
+          Offline demo, running in your browser
+        </Badge>
+      )}
+      {engine === 'remote' ? (
+        <Button size="sm" variant="ghost" onClick={() => disconnectRemote()}>
+          Use offline demo
+        </Button>
+      ) : (
+        <Button size="sm" variant="ghost" loading={status === 'connecting'} onClick={() => void connectRemote()}>
+          Connect to backend
+        </Button>
+      )}
+      {note ? <span className="w-full text-[0.9rem] text-muted">{note}</span> : null}
+    </div>
+  );
+}
+
+function StatusCard() {
+  const last = useSim((s) => s.last);
+  const chime = useSim((s) => s.chime);
+  const state = last?.state ?? 'IDLE';
+  const info = STATE_INFO[state];
+  const next = last?.next_step;
+  return (
+    <div className="flex flex-wrap items-center gap-3" data-testid="sim-state" data-state={state}>
+      <Badge tone={info.tone} icon={info.icon} className="px-4 py-1.5 text-[1rem]">
+        {info.label}
+      </Badge>
+      {chime ? (
+        <Badge tone="heat-3" icon="chime">
+          Chiming in the kitchen
+        </Badge>
+      ) : null}
+      <p className="w-full text-muted">{info.description}</p>
+      {next ? (
+        <p className="flex items-center gap-2 font-bold">
+          <Icon name="clock" size={18} />
+          {NEXT_STEP_LABEL[next.type] ?? next.type} in <span className="tabular">{mmss(next.in_s)}</span>
+          <span className="font-normal text-muted">(if nothing changes)</span>
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+export default function SimulatorPage() {
+  useAnimationLoop();
+  const [params] = useSearchParams();
+  const tried = useRef(false);
+  const s = useSim();
+  const state = s.last?.state ?? 'IDLE';
+  const reading = s.history.length ? s.history[s.history.length - 1].surface : null;
+
+  // Load a story from the URL (?scenario=04-walked-away-and-left) and pick the engine.
+  useEffect(() => {
+    const scenario = params.get('scenario');
+    if (scenario && scenario !== useSim.getState().storyId) void useSim.getState().loadScenario(scenario);
+    if (tried.current) return;
+    tried.current = true;
+    if (params.get('engine') === 'local' || useSim.getState().engine === 'remote') return;
+    void backendAvailable().then((ok) => {
+      if (ok) void useSim.getState().connectRemote();
+    });
+  }, [params]);
+
+  return (
+    <div className="container-page py-6 sm:py-8">
+      <header className="mb-5 flex flex-wrap items-end justify-between gap-4">
+        <div className="max-w-3xl">
+          <h1>Kitchen Simulator</h1>
+          <p className="mt-2 text-[1.05rem] text-muted">
+            Turn a burner on, walk Dad out of the kitchen, and watch what StillHot does, step by step. Or pick a guided story. Nothing here is a real home.
+          </p>
+        </div>
+        <EngineBadge />
+      </header>
+
+      <Card className="mb-5">
+        <SimControls />
+      </Card>
+
+      {s.mode === 'story' && s.story ? (
+        <Callout tone="simulated" className="mb-5" title={`Story: ${s.story.title}`}>
+          <p data-testid="story-beat">{s.beat?.text ?? s.story.summary}</p>
+          {s.storyDone ? <p className="mt-1 font-bold">Story finished. Press Replay, or choose Free play to try it yourself.</p> : null}
+        </Callout>
+      ) : null}
+
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,1.1fr)_minmax(18rem,0.75fr)]">
+        <section aria-labelledby="kitchen-h" className="flex flex-col gap-4">
+          <Card padded={false} className="overflow-hidden">
+            <h2 id="kitchen-h" className="sr-only">
+              Kitchen
+            </h2>
+            <KitchenScene
+              world={s.world}
+              pan={s.thermal.pan}
+              element={s.thermal.element}
+              state={state}
+              chime={s.chime}
+              sensorView={s.sensorView}
+              reading={reading}
+              locked={s.mode === 'story'}
+              onPerson={(p) => s.setWorld({ person: p })}
+              onBurner={s.setBurner}
+              onPot={s.togglePot}
+              onOven={() => s.setWorld({ oven: s.world.oven === 'open' ? 'on' : s.world.oven === 'on' ? 'open' : 'on' })}
+              onButton={s.pressButton}
+            />
+          </Card>
+          <Card>
+            <KitchenControls />
+          </Card>
+        </section>
+
+        <section aria-labelledby="brain-h" className="flex flex-col gap-4">
+          <Card>
+            <h2 id="brain-h" className="mb-3 text-[1.2rem]">
+              What StillHot thinks
+            </h2>
+            <StatusCard />
+          </Card>
+          <Card>
+            <h2 className="mb-2 text-[1.2rem]">Temperature and movement</h2>
+            <TempChart history={s.history} />
+          </Card>
+          <Card>
+            <h2 className="mb-2 text-[1.2rem]">State machine</h2>
+            <StateDiagram current={state} from={s.transition?.from ?? null} transitionAt={s.transition?.at ?? null} />
+            <p className="mt-2 text-[0.9rem] text-muted">Thresholds are starting estimates, to be tuned with real-world feedback.</p>
+          </Card>
+        </section>
+
+        <section aria-labelledby="phone-h" className="flex flex-col gap-3">
+          <h2 id="phone-h" className="text-[1.2rem]">
+            Family phone
+          </h2>
+          <FamilyPhone notes={s.phone} onRespond={(id, kind) => void s.respond(id, kind)} clockT={s.nextSampleT} startMinutes={storyStartMinutes(s.storyId)} />
+          <p className="text-[0.9rem] text-muted">Amina is the first person on the alert list. Her replies change what happens in the kitchen.</p>
+        </section>
+      </div>
+      <LiveRegion message={s.announce} />
+    </div>
+  );
+}

@@ -1,0 +1,345 @@
+{
+ "source": "hardware/bom.csv",
+ "rows": [
+  {
+   "id": "ir_sensor",
+   "part": "Melexis MLX90614ESF-BCC (3 V; 35° FOV)",
+   "category": "sensing",
+   "function": "Single-pixel IR thermometer: reads cooktop/pan heat from above",
+   "qty": 1,
+   "supplier": "Digi-Key / Mouser",
+   "cad": {
+    "1": 24.5,
+    "100": 19.8,
+    "1000": 15.9,
+    "10000": 12.4
+   },
+   "explorerPart": "sensor",
+   "priceStatus": "estimate 2026-11, not a quote",
+   "notes": "Largest cost driver. Cost-down path (roadmap): MLX90632 SMD + printed aperture, est. 5.50 at 10k."
+  },
+  {
+   "id": "mcu",
+   "part": "Espressif ESP32-C3-MINI-1-N4 module",
+   "category": "compute",
+   "function": "Wi-Fi MCU running MicroPython + the shared detector",
+   "qty": 1,
+   "supplier": "Espressif distributors",
+   "cad": {
+    "1": 3.9,
+    "100": 2.95,
+    "1000": 2.4,
+    "10000": 1.95
+   },
+   "explorerPart": "pcb",
+   "priceStatus": "estimate 2026-11, not a quote",
+   "notes": "Pre-certified radio module (module certification does not certify the product)."
+  },
+  {
+   "id": "pir",
+   "part": "Digital PIR sensor with Fresnel lens (AM312-class)",
+   "category": "sensing",
+   "function": "Motion = someone in the kitchen",
+   "qty": 1,
+   "supplier": "Module suppliers",
+   "cad": {
+    "1": 2.2,
+    "100": 1.4,
+    "1000": 0.95,
+    "10000": 0.75
+   },
+   "explorerPart": "pir",
+   "priceStatus": "estimate 2026-11, not a quote",
+   "notes": "Low-current (~15 µA). Lens mask aims at counter height to reduce pet triggers."
+  },
+  {
+   "id": "buzzer",
+   "part": "Passive piezo buzzer 12 mm + NPN driver",
+   "category": "feedback",
+   "function": "Gentle local chime",
+   "qty": 1,
+   "supplier": "CUI / TDK",
+   "cad": {
+    "1": 0.6,
+    "100": 0.35,
+    "1000": 0.22,
+    "10000": 0.15
+   },
+   "explorerPart": "buzzer",
+   "priceStatus": "estimate 2026-11, not a quote",
+   "notes": "Chime caps at 10 min then LED-only."
+  },
+  {
+   "id": "led",
+   "part": "Bi-colour LED + light pipe",
+   "category": "feedback",
+   "function": "Calm status light (green / amber / red blink)",
+   "qty": 1,
+   "supplier": "Kingbright",
+   "cad": {
+    "1": 0.25,
+    "100": 0.12,
+    "1000": 0.08,
+    "10000": 0.05
+   },
+   "explorerPart": "light_pipe",
+   "priceStatus": "estimate 2026-11, not a quote",
+   "notes": "Never the only cue: paired with chime and app status."
+  },
+  {
+   "id": "button",
+   "part": "Tactile switch 6×6 + large printed cap",
+   "category": "input",
+   "function": "\"I'm here\" button (counts as presence)",
+   "qty": 1,
+   "supplier": "C&K / Omron",
+   "cad": {
+    "1": 0.3,
+    "100": 0.18,
+    "1000": 0.12,
+    "10000": 0.08
+   },
+   "explorerPart": "button",
+   "priceStatus": "estimate 2026-11, not a quote",
+   "notes": "Cap is part of the enclosure set."
+  },
+  {
+   "id": "ldo",
+   "part": "3.3 V LDO 500 mA (low Iq)",
+   "category": "power",
+   "function": "USB 5 V to 3.3 V",
+   "qty": 1,
+   "supplier": "TI / Diodes Inc.",
+   "cad": {
+    "1": 0.55,
+    "100": 0.35,
+    "1000": 0.25,
+    "10000": 0.18
+   },
+   "explorerPart": "pcb",
+   "priceStatus": "estimate 2026-11, not a quote",
+   "notes": ""
+  },
+  {
+   "id": "boost",
+   "part": "Boost converter for backup cells (TPS61099-class)",
+   "category": "power",
+   "function": "2×AAA to 3.3 V during power cuts",
+   "qty": 1,
+   "supplier": "TI",
+   "cad": {
+    "1": 1.1,
+    "100": 0.75,
+    "1000": 0.55,
+    "10000": 0.42
+   },
+   "explorerPart": "pcb",
+   "priceStatus": "estimate 2026-11, not a quote",
+   "notes": ""
+  },
+  {
+   "id": "power_path",
+   "part": "Ideal-diode OR-ing ×2 (LM66100-class)",
+   "category": "power",
+   "function": "Seamless USB / battery switchover",
+   "qty": 2,
+   "supplier": "TI",
+   "cad": {
+    "1": 0.6,
+    "100": 0.4,
+    "1000": 0.3,
+    "10000": 0.22
+   },
+   "explorerPart": "pcb",
+   "priceStatus": "estimate 2026-11, not a quote",
+   "notes": ""
+  },
+  {
+   "id": "usb_c",
+   "part": "USB-C receptacle (power only) + CC resistors",
+   "category": "power",
+   "function": "5 V input",
+   "qty": 1,
+   "supplier": "GCT / Amphenol",
+   "cad": {
+    "1": 0.7,
+    "100": 0.4,
+    "1000": 0.28,
+    "10000": 0.2
+   },
+   "explorerPart": "pcb",
+   "priceStatus": "estimate 2026-11, not a quote",
+   "notes": ""
+  },
+  {
+   "id": "batt_holder",
+   "part": "2×AAA holder + contacts",
+   "category": "power",
+   "function": "Backup power holder",
+   "qty": 1,
+   "supplier": "Keystone",
+   "cad": {
+    "1": 0.45,
+    "100": 0.3,
+    "1000": 0.2,
+    "10000": 0.15
+   },
+   "explorerPart": "battery_door",
+   "priceStatus": "estimate 2026-11, not a quote",
+   "notes": ""
+  },
+  {
+   "id": "batteries",
+   "part": "2×AAA alkaline (backup)",
+   "category": "power",
+   "function": "Keeps StillHot alive in a power cut / when unplugged",
+   "qty": 2,
+   "supplier": "Retail / bulk",
+   "cad": {
+    "1": 0.8,
+    "100": 0.5,
+    "1000": 0.35,
+    "10000": 0.28
+   },
+   "explorerPart": "battery_door",
+   "priceStatus": "estimate 2026-11, not a quote",
+   "notes": "No lithium cell above a stove (heat). User-swappable, no tools."
+  },
+  {
+   "id": "passives",
+   "part": "Resistors / capacitors / ESD",
+   "category": "electronics",
+   "function": "Pull-ups, dividers, decoupling, ESD on USB",
+   "qty": 1,
+   "supplier": "Yageo / Murata",
+   "cad": {
+    "1": 0.4,
+    "100": 0.2,
+    "1000": 0.12,
+    "10000": 0.08
+   },
+   "explorerPart": "pcb",
+   "priceStatus": "estimate 2026-11, not a quote",
+   "notes": ""
+  },
+  {
+   "id": "pcb",
+   "part": "PCB 2-layer 40×40 mm",
+   "category": "electronics",
+   "function": "Circuit board",
+   "qty": 1,
+   "supplier": "PCB fab",
+   "cad": {
+    "1": 5,
+    "100": 0.9,
+    "1000": 0.45,
+    "10000": 0.25
+   },
+   "explorerPart": "pcb",
+   "priceStatus": "estimate 2026-11, not a quote",
+   "notes": "Prototype price at qty 1."
+  },
+  {
+   "id": "assembly",
+   "part": "SMT assembly + programming + functional test",
+   "category": "manufacturing",
+   "function": "Build and test each unit",
+   "qty": 1,
+   "supplier": "EMS partner",
+   "cad": {
+    "1": 17,
+    "100": 4,
+    "1000": 1.7,
+    "10000": 0.95
+   },
+   "explorerPart": "pcb",
+   "priceStatus": "estimate 2026-11, not a quote",
+   "notes": "Qty 1 = hand assembly estimate. Test runs golden vectors on-device."
+  },
+  {
+   "id": "enclosure",
+   "part": "Enclosure shell + base (PETG print ≤100; PC/ABS moulded ≥1k)",
+   "category": "mechanical",
+   "function": "Housing with angled sensor window and vents",
+   "qty": 1,
+   "supplier": "Print farm / moulder",
+   "cad": {
+    "1": 6,
+    "100": 3.2,
+    "1000": 1.2,
+    "10000": 0.45
+   },
+   "explorerPart": "shell",
+   "priceStatus": "estimate 2026-11, not a quote",
+   "notes": "Moulded tiers exclude tooling (est. 15,000 one-time, see economics)."
+  },
+  {
+   "id": "gasket",
+   "part": "Silicone aperture gasket",
+   "category": "mechanical",
+   "function": "Keeps grease out of the sensor window",
+   "qty": 1,
+   "supplier": "Custom",
+   "cad": {
+    "1": 0.3,
+    "100": 0.18,
+    "1000": 0.1,
+    "10000": 0.06
+   },
+   "explorerPart": "shell",
+   "priceStatus": "estimate 2026-11, not a quote",
+   "notes": ""
+  },
+  {
+   "id": "mount",
+   "part": "Heat-rated adhesive pad + tilt base",
+   "category": "mechanical",
+   "function": "Tool-free mounting under the hood",
+   "qty": 1,
+   "supplier": "3M-class VHB",
+   "cad": {
+    "1": 0.9,
+    "100": 0.55,
+    "1000": 0.35,
+    "10000": 0.25
+   },
+   "explorerPart": "base",
+   "priceStatus": "estimate 2026-11, not a quote",
+   "notes": "Rated for under-hood temperatures (to be verified in testing)."
+  },
+  {
+   "id": "psu",
+   "part": "USB-C cable + 5 V wall adapter",
+   "category": "accessory",
+   "function": "In the box",
+   "qty": 1,
+   "supplier": "Adapter OEM",
+   "cad": {
+    "1": 6.5,
+    "100": 3.8,
+    "1000": 2.6,
+    "10000": 2.1
+   },
+   "explorerPart": "none",
+   "priceStatus": "estimate 2026-11, not a quote",
+   "notes": "Adapter carries its own certification marks."
+  },
+  {
+   "id": "packaging",
+   "part": "Box + insert + quick-start card",
+   "category": "packaging",
+   "function": "Retail packaging",
+   "qty": 1,
+   "supplier": "Packaging supplier",
+   "cad": {
+    "1": 3.5,
+    "100": 1.6,
+    "1000": 0.95,
+    "10000": 0.7
+   },
+   "explorerPart": "none",
+   "priceStatus": "estimate 2026-11, not a quote",
+   "notes": "Kept separate in the economics calculator."
+  }
+ ]
+}

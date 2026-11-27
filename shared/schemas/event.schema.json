@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stillhot.example/schemas/event.schema.json",
+  "title": "StillHot event (stillhot/{device_id}/event)",
+  "description": "A detector event or action. Published with QoS 1. The (device_id, boot_id, seq) triple is the idempotency key.",
+  "type": "object",
+  "required": ["device_id", "boot_id", "seq", "t", "kind", "type", "state"],
+  "additionalProperties": false,
+  "properties": {
+    "device_id": { "type": "string", "pattern": "^[a-z0-9-]{4,64}$" },
+    "boot_id": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "seq": { "type": "integer", "minimum": 0 },
+    "t": { "type": "integer", "minimum": 0 },
+    "ts": { "type": "string", "format": "date-time" },
+    "kind": { "enum": ["event", "action"] },
+    "type": {
+      "enum": [
+        "state_changed", "alert_resolved", "acknowledged", "rearmed", "presence_ignored", "high_heat",
+        "sensor_fault", "sensor_recovered", "link_lost", "link_restored", "command_ignored", "command_rejected",
+        "local_alert_start", "local_alert_stop", "notify_primary", "notify_all", "notify_sms",
+        "notify_resolved", "notify_fault", "deliver_queued", "test_alert"
+      ]
+    },
+    "state": { "$ref": "telemetry.schema.json#/$defs/state" },
+    "queued": { "type": "boolean", "description": "Emitted while the link was down; delivered late" },
+    "data": {
+      "type": "object",
+      "properties": {
+        "from": { "type": ["string", "null"] },
+        "to": { "type": "string" },
+        "by": { "enum": ["presence", "button", "cooling"] },
+        "kind": { "type": "string" },
+        "urgent": { "type": "boolean" },
+        "count": { "type": "integer" },
+        "blip_t": { "type": "integer" },
+        "surface_c": { "type": ["number", "null"] }
+      },
+      "additionalProperties": false
+    }
+  }
+}

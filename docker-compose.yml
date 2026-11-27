@@ -1,0 +1,64 @@
+# StillHot dev stack: `make dev` (or `docker compose up --build`).
+# Everything here is for local development: dev-only credentials, an anonymous
+# MQTT broker and a mail catcher. Never use these settings in production.
+# Ports are published on 127.0.0.1 only, so nothing is reachable from other devices on your network.
+# Images are free and open source. `docker compose down -v` removes the containers and the database volume.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: stillhot
+      POSTGRES_PASSWORD: stillhot-dev-only
+      POSTGRES_DB: stillhot
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stillhot"]
+      interval: 3s
+      retries: 20
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    volumes:
+      - ./infra/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    ports:
+      - "127.0.0.1:1883:1883"
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:8025:8025" # web UI for dev emails
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      STILLHOT_ENV: dev
+      STILLHOT_DATABASE_URL: postgresql+psycopg://stillhot:stillhot-dev-only@postgres:5432/stillhot
+      STILLHOT_MQTT_URL: mqtt://mosquitto:1883
+      STILLHOT_SMTP_HOST: mailpit
+      STILLHOT_SMTP_PORT: "1025"
+      STILLHOT_SIM_AUTOSTART: "true"
+      STILLHOT_SEED_DEMO: "true"
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mosquitto:
+        condition: service_started
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    environment:
+      VITE_API_URL: http://localhost:8000
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

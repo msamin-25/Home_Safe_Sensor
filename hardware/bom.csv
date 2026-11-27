@@ -1,0 +1,21 @@
+part_id,part,category,function,qty,supplier_example,unit_cad_1,unit_cad_100,unit_cad_1000,unit_cad_10000,explorer_part,price_status,notes
+ir_sensor,Melexis MLX90614ESF-BCC (3 V; 35° FOV),sensing,Single-pixel IR thermometer: reads cooktop/pan heat from above,1,Digi-Key / Mouser,24.50,19.80,15.90,12.40,sensor,"estimate 2026-11, not a quote","Largest cost driver. Cost-down path (roadmap): MLX90632 SMD + printed aperture, est. 5.50 at 10k."
+mcu,Espressif ESP32-C3-MINI-1-N4 module,compute,Wi-Fi MCU running MicroPython + the shared detector,1,Espressif distributors,3.90,2.95,2.40,1.95,pcb,"estimate 2026-11, not a quote",Pre-certified radio module (module certification does not certify the product).
+pir,Digital PIR sensor with Fresnel lens (AM312-class),sensing,Motion = someone in the kitchen,1,Module suppliers,2.20,1.40,0.95,0.75,pir,"estimate 2026-11, not a quote",Low-current (~15 µA). Lens mask aims at counter height to reduce pet triggers.
+buzzer,Passive piezo buzzer 12 mm + NPN driver,feedback,Gentle local chime,1,CUI / TDK,0.60,0.35,0.22,0.15,buzzer,"estimate 2026-11, not a quote",Chime caps at 10 min then LED-only.
+led,Bi-colour LED + light pipe,feedback,Calm status light (green / amber / red blink),1,Kingbright,0.25,0.12,0.08,0.05,light_pipe,"estimate 2026-11, not a quote",Never the only cue: paired with chime and app status.
+button,Tactile switch 6×6 + large printed cap,input,"""I'm here"" button (counts as presence)",1,C&K / Omron,0.30,0.18,0.12,0.08,button,"estimate 2026-11, not a quote",Cap is part of the enclosure set.
+ldo,3.3 V LDO 500 mA (low Iq),power,USB 5 V to 3.3 V,1,TI / Diodes Inc.,0.55,0.35,0.25,0.18,pcb,"estimate 2026-11, not a quote",
+boost,Boost converter for backup cells (TPS61099-class),power,2×AAA to 3.3 V during power cuts,1,TI,1.10,0.75,0.55,0.42,pcb,"estimate 2026-11, not a quote",
+power_path,Ideal-diode OR-ing ×2 (LM66100-class),power,Seamless USB / battery switchover,2,TI,0.60,0.40,0.30,0.22,pcb,"estimate 2026-11, not a quote",
+usb_c,USB-C receptacle (power only) + CC resistors,power,5 V input,1,GCT / Amphenol,0.70,0.40,0.28,0.20,pcb,"estimate 2026-11, not a quote",
+batt_holder,2×AAA holder + contacts,power,Backup power holder,1,Keystone,0.45,0.30,0.20,0.15,battery_door,"estimate 2026-11, not a quote",
+batteries,2×AAA alkaline (backup),power,Keeps StillHot alive in a power cut / when unplugged,2,Retail / bulk,0.80,0.50,0.35,0.28,battery_door,"estimate 2026-11, not a quote","No lithium cell above a stove (heat). User-swappable, no tools."
+passives,Resistors / capacitors / ESD,electronics,"Pull-ups, dividers, decoupling, ESD on USB",1,Yageo / Murata,0.40,0.20,0.12,0.08,pcb,"estimate 2026-11, not a quote",
+pcb,PCB 2-layer 40×40 mm,electronics,Circuit board,1,PCB fab,5.00,0.90,0.45,0.25,pcb,"estimate 2026-11, not a quote",Prototype price at qty 1.
+assembly,SMT assembly + programming + functional test,manufacturing,Build and test each unit,1,EMS partner,17.00,4.00,1.70,0.95,pcb,"estimate 2026-11, not a quote","Qty 1 = hand assembly estimate. Test runs golden vectors on-device."
+enclosure,Enclosure shell + base (PETG print ≤100; PC/ABS moulded ≥1k),mechanical,Housing with angled sensor window and vents,1,Print farm / moulder,6.00,3.20,1.20,0.45,shell,"estimate 2026-11, not a quote","Moulded tiers exclude tooling (est. 15,000 one-time, see economics)."
+gasket,Silicone aperture gasket,mechanical,Keeps grease out of the sensor window,1,Custom,0.30,0.18,0.10,0.06,shell,"estimate 2026-11, not a quote",
+mount,Heat-rated adhesive pad + tilt base,mechanical,Tool-free mounting under the hood,1,3M-class VHB,0.90,0.55,0.35,0.25,base,"estimate 2026-11, not a quote",Rated for under-hood temperatures (to be verified in testing).
+psu,USB-C cable + 5 V wall adapter,accessory,In the box,1,Adapter OEM,6.50,3.80,2.60,2.10,none,"estimate 2026-11, not a quote",Adapter carries its own certification marks.
+packaging,Box + insert + quick-start card,packaging,Retail packaging,1,Packaging supplier,3.50,1.60,0.95,0.70,none,"estimate 2026-11, not a quote",Kept separate in the economics calculator.

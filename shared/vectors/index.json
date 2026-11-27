@@ -1,0 +1,110 @@
+[
+ {
+  "id": "01-normal-cooking",
+  "title": "Normal cooking",
+  "summary": "Yusuf fries eggs, turns the burner off and leaves. Cooling is detected, so nothing alerts.",
+  "stove": "glass"
+ },
+ {
+  "id": "02-simmer-while-present",
+  "title": "Simmer while present",
+  "summary": "A pot simmers for half an hour while Yusuf potters around the kitchen. No alerts.",
+  "stove": "gas"
+ },
+ {
+  "id": "03-walked-away-back-4min",
+  "title": "Walked away, came back at 4 minutes",
+  "summary": "Yusuf steps out to answer the phone and is back within 4 minutes. No alert, no one bothered.",
+  "stove": "coil"
+ },
+ {
+  "id": "04-walked-away-and-left",
+  "title": "Walked away and left",
+  "summary": "Yusuf leaves for the pharmacy with soup on the stove. StillHot chimes, then tells Amina, then everyone.",
+  "stove": "glass"
+ },
+ {
+  "id": "05-oven-door-open",
+  "title": "Oven door open",
+  "summary": "A casserole bakes; opening the oven door sends warm air up. The cooktop is not hot, so no alert.",
+  "stove": "coil"
+ },
+ {
+  "id": "06-boiled-pot-removed",
+  "title": "Boiled pot removed",
+  "summary": "Pasta is drained and the burner turned off; the sensor sees the grate cooling. No alert.",
+  "stove": "gas"
+ },
+ {
+  "id": "07-stove-cooling-naturally",
+  "title": "Stove cooling naturally",
+  "summary": "A glass-top stays warm for 20 minutes after it's switched off. StillHot sees it cooling and stays quiet.",
+  "stove": "glass"
+ },
+ {
+  "id": "08-induction-pan-removed",
+  "title": "Induction with pan removed",
+  "summary": "On induction the sensor reads the pan. Lift the pan and the reading drops to the barely-warm glass.",
+  "stove": "induction"
+ },
+ {
+  "id": "09-pir-dropout",
+  "title": "Motion sensor dropout",
+  "summary": "Yusuf sits still reading at the table. The motion sensor loses him, StillHot chimes, he presses \u201cI'm here\u201d.",
+  "stove": "coil"
+ },
+ {
+  "id": "10-sensor-fault",
+  "title": "Sensor fault",
+  "summary": "The IR sensor stops answering, then returns saturated readings. StillHot tells the family it can't see the stove.",
+  "stove": "glass"
+ },
+ {
+  "id": "11-wifi-loss-during-alert",
+  "title": "Wi-Fi loss during an alert",
+  "summary": "The router drops out in the middle of an alert. The chime keeps going; messages are held and sent when Wi-Fi returns.",
+  "stove": "glass"
+ },
+ {
+  "id": "12-overnight-warmer",
+  "title": "Overnight low-heat warmer",
+  "summary": "Yusuf turns the soup down to \u201cwarm\u201d and goes to bed. It's not cooling any more, so StillHot alerts.",
+  "stove": "coil"
+ },
+ {
+  "id": "13-pet-passing",
+  "title": "Pet passing",
+  "summary": "The cat wanders through while the stove is unattended. A single blip of motion doesn't cancel the alert.",
+  "stove": "gas"
+ },
+ {
+  "id": "14-two-burners",
+  "title": "Two burners",
+  "summary": "One burner goes off, the other stays on. The partial drop looks like cooling at first, then levels off and StillHot alerts.",
+  "stove": "gas"
+ },
+ {
+  "id": "15-fast-heating-oil",
+  "title": "Fast-heating oil",
+  "summary": "A pan of oil on high heats past 230 \u00b0C with no one around. StillHot shortens the wait to 2 minutes.",
+  "stove": "gas"
+ },
+ {
+  "id": "16-false-alarm-feedback",
+  "title": "False alarm feedback",
+  "summary": "Amina knows her dad is slow-cooking on purpose and taps \u201cFalse alarm\u201d. StillHot still checks again later.",
+  "stove": "gas"
+ },
+ {
+  "id": "17-acknowledged-then-cooled",
+  "title": "Acknowledged, then cooled",
+  "summary": "Amina acknowledges, but nobody can get there. StillHot re-alerts after 15 minutes, then sees the stove cool.",
+  "stove": "glass"
+ },
+ {
+  "id": "18-sensor-fault-during-alert",
+  "title": "Sensor fault during an alert",
+  "summary": "The sensor fails mid-alert. StillHot doesn't go silent; it tells the family straight away that it lost sight of the stove.",
+  "stove": "glass"
+ }
+]

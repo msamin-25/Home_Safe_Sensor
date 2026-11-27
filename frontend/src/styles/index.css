@@ -1,0 +1,148 @@
+@import '@fontsource/atkinson-hyperlegible/400.css';
+@import '@fontsource/atkinson-hyperlegible/700.css';
+@import './tokens.css';
+@import 'tailwindcss';
+
+/* Map design tokens into Tailwind utilities (bg-surface, text-muted, ...). */
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-inverse: var(--text-inverse);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-slate: var(--muted);
+  --color-slate-soft: var(--muted-soft);
+  --color-heat-1: var(--heat-1);
+  --color-heat-1-soft: var(--heat-1-soft);
+  --color-heat-2: var(--heat-2);
+  --color-heat-2-soft: var(--heat-2-soft);
+  --color-heat-3: var(--heat-3);
+  --color-heat-3-soft: var(--heat-3-soft);
+  --color-heat-4: var(--heat-4);
+  --color-heat-4-soft: var(--heat-4-soft);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius-lg);
+  --shadow-1: var(--shadow-1);
+  --shadow-2: var(--shadow-2);
+}
+
+@layer base {
+  html {
+    font-size: calc(18px * var(--font-scale));
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: var(--leading);
+    min-height: 100dvh;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  h1 {
+    font-size: 2rem;
+  }
+  h2 {
+    font-size: 1.45rem;
+  }
+  h3 {
+    font-size: 1.15rem;
+  }
+  a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  code {
+    overflow-wrap: anywhere;
+  }
+  ::selection {
+    background: var(--primary-soft);
+  }
+  button,
+  [role='button'],
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    background: var(--primary);
+    color: var(--on-primary);
+    border-radius: var(--radius);
+    transition: top var(--motion-fast) var(--ease);
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+  .container-page {
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 3vw, 2rem);
+  }
+  .prose-calm p + p {
+    margin-top: 0.75rem;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .edge-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: edge-draw var(--motion-slow) var(--ease) forwards;
+  }
+}
+
+@keyframes edge-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

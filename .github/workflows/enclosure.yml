@@ -1,0 +1,35 @@
+name: Enclosure
+
+# The CAD build downloads CadQuery (large), so it only runs when the enclosure changes, or by hand.
+on:
+  push:
+    branches: [main]
+    paths: ["hardware/enclosure/**", ".github/workflows/enclosure.yml"]
+  pull_request:
+    paths: ["hardware/enclosure/**", ".github/workflows/enclosure.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: enclosure-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  enclosure:
+    timeout-minutes: 15
+    name: Enclosure build (CadQuery → STL/STEP)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: hardware/enclosure/enclosure.py }
+      - run: pip install "cadquery>=2.4"
+      - run: python hardware/enclosure/enclosure.py --no-web
+      - name: Every part was exported
+        run: |
+          test -f hardware/enclosure/out/stillhot_assembly.step
+          test "$(ls hardware/enclosure/out/*.stl | wc -l)" -ge 10
+      - uses: actions/upload-artifact@v4
+        with: { name: enclosure, path: hardware/enclosure/out, retention-days: 3 }

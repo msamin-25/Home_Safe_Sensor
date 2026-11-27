@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="StillHot: a small sensor above the stove that tells family if it's still hot and no one's in the kitchen. A reminder, not a safety device." />
+    <meta name="theme-color" content="#FBF8F3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1A1612" media="(prefers-color-scheme: dark)" />
+    <title>StillHot</title>
+    <script>
+      // Apply saved theme / text size before first paint (no flash).
+      try {
+        const p = JSON.parse(localStorage.getItem('stillhot-prefs') || '{}').state || {};
+        const dark = p.theme === 'dark' || (p.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        if (p.fontScale) document.documentElement.style.setProperty('--font-scale', String(p.fontScale));
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
