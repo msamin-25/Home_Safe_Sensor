@@ -8,7 +8,7 @@ import { useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router';
 import { Badge, Button, Callout, Card, Icon, LiveRegion, SimulatedBadge } from '@/components/ui';
 import { storyStartMinutes } from '@/detection/vectors';
-import { backendAvailable } from '@/lib/api';
+import { backendAvailable, DEMO_MODE } from '@/lib/api';
 import { mmss } from '@/lib/format';
 import { NEXT_STEP_LABEL, STATE_INFO } from '@/lib/states';
 import { FamilyPhone } from './components/FamilyPhone';
@@ -56,7 +56,7 @@ function EngineBadge() {
         <Button size="sm" variant="ghost" onClick={() => disconnectRemote()}>
           Use offline demo
         </Button>
-      ) : (
+      ) : DEMO_MODE ? null : (
         <Button size="sm" variant="ghost" loading={status === 'connecting'} onClick={() => void connectRemote()}>
           Connect to backend
         </Button>

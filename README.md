@@ -36,6 +36,30 @@ In a second terminal, `make sim` makes the dashboard come alive: three simulated
 4. Open **Hardware**, drag to rotate the 3D device, click parts for their cost at each volume.
 5. Open **Economics** and change the price, volume and channel mix.
 
+## Online demo on Vercel (free)
+
+The web app deploys as a **static site**, with no server, on Vercel's free Hobby plan (for personal, non-commercial
+projects). Every page works there:
+
+- The simulator, journeys, hardware explorer, economics and setup preview run in the browser, as they do locally.
+- The family app (`/app`) runs on a recording of the real backend, replayed in the browser. The recording is a
+  fictional week for the three demo households, with a live alert at Dad's place that you can reply to. See
+  [ADR 0010](docs/adr/0010-static-online-demo.md).
+- No request leaves the site, and a reload starts the demo over.
+
+**To deploy:**
+
+1. Sign in at [vercel.com](https://vercel.com) with GitHub. The Hobby plan is free.
+2. **Add New → Project**, then import this repository.
+3. Leave **Root Directory** as `./` and don't add environment variables. [`vercel.json`](vercel.json) already sets
+   the install and build commands, the `frontend/dist` output, the page-refresh routing and the security headers.
+4. Press **Deploy**. Each push to `main` redeploys, and pull requests get their own preview links.
+
+It uses no Vercel functions, databases or paid add-ons, only static files. `make e2e-demo` runs the exact
+production build locally with no backend: every route, the family-app reply flow, the simulator story, the setup
+preview, axe checks, and a check that nothing is requested from another origin. After changing backend wording or
+behaviour, `make demo-data` re-records the demo, and CI fails if the recording is stale.
+
 ## What's inside
 
 | Path | What |
@@ -73,6 +97,7 @@ flowchart LR
 ```bash
 make test    # detection vectors ×3 implementations, backend (≥85% services coverage), firmware, frontend unit
 make e2e     # Playwright: simulator story (offline + backend), setup wizard, acknowledging an alert, axe on every page
+make e2e-demo  # the static online demo (production build, no backend), as deployed to Vercel
 make lint    # ruff, mypy --strict, eslint, tsc --noEmit
 make storybook
 ```

@@ -1,0 +1,2679 @@
+{
+ "about": "Recorded from the real StillHot backend by scripts/export_demo_data.py. Fictional people and readings. Used only by the static web build, which has no backend. Do not edit by hand.",
+ "exported_at": "2026-11-26T22:35:50Z",
+ "demo_login": {
+  "email": "amina@example.com"
+ },
+ "snapshot": {
+  "households": [
+   {
+    "id": 1,
+    "name": "Dad's place",
+    "parent_label": "Dad",
+    "parent_name": "Yusuf",
+    "timezone": "America/Toronto",
+    "plan": "basic",
+    "weekly_summary_day": 0,
+    "sandbox": false,
+    "consent_recorded": true,
+    "status": "attention"
+   },
+   {
+    "id": 2,
+    "name": "Aunt Grace's apartment",
+    "parent_label": "Aunt Grace",
+    "parent_name": "Grace",
+    "timezone": "America/Toronto",
+    "plan": "alert_plan",
+    "weekly_summary_day": 0,
+    "sandbox": false,
+    "consent_recorded": true,
+    "status": "idle"
+   },
+   {
+    "id": 3,
+    "name": "Daniel's condo",
+    "parent_label": "You",
+    "parent_name": "Daniel",
+    "timezone": "America/Toronto",
+    "plan": "basic",
+    "weekly_summary_day": 0,
+    "sandbox": false,
+    "consent_recorded": false,
+    "status": "idle"
+   }
+  ],
+  "per_household": {
+   "1": {
+    "household": {
+     "id": 1,
+     "name": "Dad's place",
+     "parent_label": "Dad",
+     "parent_name": "Yusuf",
+     "timezone": "America/Toronto",
+     "plan": "basic",
+     "weekly_summary_day": 0,
+     "sandbox": false,
+     "consent_recorded": true,
+     "status": "attention"
+    },
+    "devices": [
+     {
+      "id": 1,
+      "serial": "demo-0001",
+      "household_id": 1,
+      "name": "Kitchen",
+      "connectivity": "wifi",
+      "power": "usb",
+      "firmware_version": "sim-1.0.0",
+      "simulated": true,
+      "state": "FAMILY_ALERT",
+      "status": "attention",
+      "status_label": "Attention",
+      "surface_c": 110.0,
+      "ambient_c": 22.0,
+      "battery_pct": null,
+      "online": true,
+      "last_seen_at": "2026-11-26T22:35:50Z",
+      "mount_height_cm": 65,
+      "mount_angle_deg": 10
+     }
+    ],
+    "events": [
+     {
+      "id": 63,
+      "household_id": 1,
+      "device_id": 1,
+      "alert_id": 8,
+      "ts": "2026-11-26T22:34:50Z",
+      "kind": "alert_family",
+      "severity": "attention",
+      "text": "At {at} StillHot let Amina know.",
+      "data": {
+       "names": "Amina",
+       "step": "primary"
+      }
+     },
+     {
+      "id": 62,
+      "household_id": 1,
+      "device_id": 1,
+      "alert_id": 8,
+      "ts": "2026-11-26T22:31:50Z",
+      "kind": "alert_local",
+      "severity": "attention",
+      "text": "At {at} the stove had been hot with no one around for 5 minutes. StillHot chimed in the kitchen.",
+      "data": {
+       "absent_s": 300
+      }
+     },
+     {
+      "id": 61,
+      "household_id": 1,
+      "device_id": 1,
+      "alert_id": null,
+      "ts": "2026-11-26T22:22:40Z",
+      "kind": "cooking_started",
+      "severity": "info",
+      "text": "Stove got hot at {at}. Dad was in the kitchen.",
+      "data": {
+       "attended": true
+      }
+     },
+     {
+      "id": 45,
+      "household_id": 1,
+      "device_id": 1,
+      "alert_id": null,
+      "ts": "2026-11-25T13:23:30Z",
+      "kind": "cooking_ended",
+      "severity": "resolved",
+      "text": "Stove cooled down at {at}, after about 22 minutes of cooking.",
+      "data": {
+       "duration_s": 1300
+      }
+     },
+     {
+      "id": 44,
+      "household_id": 1,
+      "device_id": 1,
+      "alert_id": null,
+      "ts": "2026-11-25T13:02:20Z",
+      "kind": "cooking_started",
+      "severity": "info",
+      "text": "Stove got hot at {at}. Dad was in the kitchen.",
+      "data": {
+       "attended": true
+      }
+     },
+     {
+      "id": 36,
+      "household_id": 1,
+      "device_id": 1,
+      "alert_id": null,
+      "ts": "2026-11-24T22:23:30Z",
+      "kind": "cooking_ended",
+      "severity": "resolved",
+      "text": "Stove cooled down at {at}, after about 20 minutes of cooking.",
+      "data": {
+       "duration_s": 1230
+      }
+     },
+     {
+      "id": 35,
+      "household_id": 1,
+      "device_id": 1,
+      "alert_id": 4,
+      "ts": "2026-11-24T22:18:10Z",
+      "kind": "alert_resolved",
+      "severity": "resolved",
+      "text": "Resolved at {at}: Dad pressed “I'm here”.",
+      "data": {
+       "by": "button"
+      }
+     },
+     {
+      "id": 34,
+      "household_id": 1,
+      "device_id": 1,
+      "alert_id": 4,
+      "ts": "2026-11-24T22:17:30Z",
+      "kind": "alert_local",
+      "severity": "attention",
+      "text": "At {at} the stove had been hot with no one around for 5 minutes. StillHot chimed in the kitchen.",
+      "data": {
+       "absent_s": 300
+      }
+     },
+     {
+      "id": 33,
+      "household_id": 1,
+      "device_id": 1,
+      "alert_id": null,
+      "ts": "2026-11-24T22:03:30Z",
+      "kind": "cooking_started",
+      "severity": "info",
+      "text": "Stove got hot at {at}. Dad was in the kitchen.",
+      "data": {
+       "attended": true
+      }
+     },
+     {
+      "id": 30,
+      "household_id": 1,
+      "device_id": 1,
+      "alert_id": null,
+      "ts": "2026-11-23T23:13:50Z",
+      "kind": "cooking_ended",
+      "severity": "resolved",
+      "text": "Stove cooled down at {at}, after about 32 minutes of cooking.",
+      "data": {
+       "duration_s": 1900
+      }
+     },
+     {
+      "id": 29,
+      "household_id": 1,
+      "device_id": 1,
+      "alert_id": 3,
+      "ts": "2026-11-23T23:05:10Z",
+      "kind": "alert_resolved",
+      "severity": "resolved",
+      "text": "Resolved at {at}: someone came back to the kitchen.",
+      "data": {
+       "by": "presence"
+      }
+     },
+     {
+      "id": 28,
+      "household_id": 1,
+      "device_id": 1,
+      "alert_id": 3,
+      "ts": "2026-11-23T23:00:50Z",
+      "kind": "alert_acknowledged",
+      "severity": "info",
+      "text": "Amina acknowledged the alert at {at}.",
+      "data": {
+       "who": "Amina",
+       "ack_kind": "acknowledge"
+      }
+     },
+     {
+      "id": 27,
+      "household_id": 1,
+      "device_id": 1,
+      "alert_id": 3,
+      "ts": "2026-11-23T22:56:50Z",
+      "kind": "alert_family",
+      "severity": "attention",
+      "text": "At {at} StillHot let Amina, Omar and Lena know.",
+      "data": {
+       "names": "Amina, Omar and Lena",
+       "step": "all"
+      }
+     },
+     {
+      "id": 26,
+      "household_id": 1,
+      "device_id": 1,
+      "alert_id": 3,
+      "ts": "2026-11-23T22:54:50Z",
+      "kind": "alert_family",
+      "severity": "attention",
+      "text": "At {at} StillHot let Amina know.",
+      "data": {
+       "names": "Amina",
+       "step": "primary"
+      }
+     },
+     {
+      "id": 25,
+      "household_id": 1,
+      "device_id": 1,
+      "alert_id": 3,
+      "ts": "2026-11-23T22:51:50Z",
+      "kind": "alert_local",
+      "severity": "attention",
+      "text": "At {at} the stove had been hot with no one around for 5 minutes. StillHot chimed in the kitchen.",
+      "data": {
+       "absent_s": 300
+      }
+     },
+     {
+      "id": 24,
+      "household_id": 1,
+      "device_id": 1,
+      "alert_id": null,
+      "ts": "2026-11-23T22:42:40Z",
+      "kind": "cooking_started",
+      "severity": "info",
+      "text": "Stove got hot at {at}. Dad was in the kitchen.",
+      "data": {
+       "attended": true
+      }
+     },
+     {
+      "id": 16,
+      "household_id": 1,
+      "device_id": 1,
+      "alert_id": null,
+      "ts": "2026-11-22T17:30:30Z",
+      "kind": "cooking_ended",
+      "severity": "resolved",
+      "text": "Stove cooled down at {at}, after about 29 minutes of cooking.",
+      "data": {
+       "duration_s": 1720
+      }
+     },
+     {
+      "id": 15,
+      "household_id": 1,
+      "device_id": 1,
+      "alert_id": null,
+      "ts": "2026-11-22T17:02:20Z",
+      "kind": "cooking_started",
+      "severity": "info",
+      "text": "Stove got hot at {at}. Dad was in the kitchen.",
+      "data": {
+       "attended": true
+      }
+     },
+     {
+      "id": 14,
+      "household_id": 1,
+      "device_id": 1,
+      "alert_id": null,
+      "ts": "2026-11-21T22:53:30Z",
+      "kind": "cooking_ended",
+      "severity": "resolved",
+      "text": "Stove cooled down at {at}, after about 22 minutes of cooking.",
+      "data": {
+       "duration_s": 1300
+      }
+     },
+     {
+      "id": 13,
+      "household_id": 1,
+      "device_id": 1,
+      "alert_id": null,
+      "ts": "2026-11-21T22:32:20Z",
+      "kind": "cooking_started",
+      "severity": "info",
+      "text": "Stove got hot at {at}. Dad was in the kitchen.",
+      "data": {
+       "attended": true
+      }
+     },
+     {
+      "id": 2,
+      "household_id": 1,
+      "device_id": 1,
+      "alert_id": null,
+      "ts": "2026-11-20T13:23:30Z",
+      "kind": "cooking_ended",
+      "severity": "resolved",
+      "text": "Stove cooled down at {at}, after about 22 minutes of cooking.",
+      "data": {
+       "duration_s": 1300
+      }
+     },
+     {
+      "id": 1,
+      "household_id": 1,
+      "device_id": 1,
+      "alert_id": null,
+      "ts": "2026-11-20T13:02:20Z",
+      "kind": "cooking_started",
+      "severity": "info",
+      "text": "Stove got hot at {at}. Dad was in the kitchen.",
+      "data": {
+       "attended": true
+      }
+     }
+    ],
+    "alerts_active": [
+     {
+      "id": 8,
+      "household_id": 1,
+      "device_id": 1,
+      "status": "open",
+      "opened_at": "2026-11-26T22:31:50Z",
+      "highest_step": "primary",
+      "acknowledged_at": null,
+      "acknowledged_by_member_id": null,
+      "ack_kind": null,
+      "resolved_at": null,
+      "resolved_by": null,
+      "rearm_count": 0,
+      "headline": "Dad's stove is still hot and no one's in the kitchen"
+     }
+    ],
+    "members": [
+     {
+      "id": 1,
+      "household_id": 1,
+      "user_id": 1,
+      "display_name": "Amina",
+      "role": "owner",
+      "relationship": "daughter",
+      "email": "amina@example.com",
+      "phone": null,
+      "escalation_order": 0,
+      "receives_alerts": true,
+      "quiet_start": null,
+      "quiet_end": null,
+      "weekly_summary": true
+     },
+     {
+      "id": 2,
+      "household_id": 1,
+      "user_id": null,
+      "display_name": "Omar",
+      "role": "caregiver",
+      "relationship": "son",
+      "email": "omar@example.com",
+      "phone": "+1-555-0100",
+      "escalation_order": 1,
+      "receives_alerts": true,
+      "quiet_start": "23:00",
+      "quiet_end": "07:00",
+      "weekly_summary": true
+     },
+     {
+      "id": 3,
+      "household_id": 1,
+      "user_id": null,
+      "display_name": "Lena",
+      "role": "viewer",
+      "relationship": "neighbour",
+      "email": null,
+      "phone": "+1-555-0101",
+      "escalation_order": 2,
+      "receives_alerts": true,
+      "quiet_start": "22:00",
+      "quiet_end": "08:00",
+      "weekly_summary": true
+     }
+    ],
+    "summary": {
+     "household_id": 1,
+     "period_start": "2026-11-19T22:35:50Z",
+     "period_end": "2026-11-26T22:35:50Z",
+     "cooking_sessions": 7,
+     "attended_sessions": 7,
+     "chimes": 3,
+     "family_alerts": 2,
+     "resolved_by": {
+      "presence": 1,
+      "button": 1
+     },
+     "false_alarms": 0,
+     "device_offline_events": 0,
+     "headline": "2 times this week, StillHot asked the family to check in",
+     "body": "7 cooking sessions, 7 with someone in the kitchen when the stove got hot.\n3 reminder chimes; 2 resolved in the kitchen.\nStillHot shows cooking events, never minute-by-minute activity."
+    },
+    "consent": {
+     "id": 1,
+     "household_id": 1,
+     "parent_name": "Yusuf",
+     "method": "in_person",
+     "consented_at": "2026-11-19T11:00:00Z",
+     "notes": "Explained in person: what it senses, who gets alerts, how to unplug it."
+    }
+   },
+   "2": {
+    "household": {
+     "id": 2,
+     "name": "Aunt Grace's apartment",
+     "parent_label": "Aunt Grace",
+     "parent_name": "Grace",
+     "timezone": "America/Toronto",
+     "plan": "alert_plan",
+     "weekly_summary_day": 0,
+     "sandbox": false,
+     "consent_recorded": true,
+     "status": "idle"
+    },
+    "devices": [
+     {
+      "id": 2,
+      "serial": "demo-0002",
+      "household_id": 2,
+      "name": "Kitchen",
+      "connectivity": "lte-m",
+      "power": "usb",
+      "firmware_version": "sim-1.0.0",
+      "simulated": true,
+      "state": "IDLE",
+      "status": "idle",
+      "status_label": "Idle",
+      "surface_c": 22.0,
+      "ambient_c": 22.0,
+      "battery_pct": null,
+      "online": true,
+      "last_seen_at": "2026-11-26T22:35:50Z",
+      "mount_height_cm": 65,
+      "mount_angle_deg": 10
+     }
+    ],
+    "events": [
+     {
+      "id": 55,
+      "household_id": 2,
+      "device_id": 2,
+      "alert_id": null,
+      "ts": "2026-11-26T13:33:10Z",
+      "kind": "cooking_ended",
+      "severity": "resolved",
+      "text": "Stove cooled down at {at}, after about 15 minutes of cooking.",
+      "data": {
+       "duration_s": 920
+      }
+     },
+     {
+      "id": 54,
+      "household_id": 2,
+      "device_id": 2,
+      "alert_id": null,
+      "ts": "2026-11-26T13:18:20Z",
+      "kind": "cooking_started",
+      "severity": "info",
+      "text": "Stove got hot at {at}. Aunt Grace was in the kitchen.",
+      "data": {
+       "attended": true
+      }
+     },
+     {
+      "id": 47,
+      "household_id": 2,
+      "device_id": 2,
+      "alert_id": null,
+      "ts": "2026-11-25T18:00:10Z",
+      "kind": "cooking_ended",
+      "severity": "resolved",
+      "text": "Stove cooled down at {at}, after about 27 minutes of cooking.",
+      "data": {
+       "duration_s": 1600
+      }
+     },
+     {
+      "id": 46,
+      "household_id": 2,
+      "device_id": 2,
+      "alert_id": null,
+      "ts": "2026-11-25T17:34:00Z",
+      "kind": "cooking_started",
+      "severity": "info",
+      "text": "Stove got hot at {at}. Aunt Grace was in the kitchen.",
+      "data": {
+       "attended": true
+      }
+     },
+     {
+      "id": 43,
+      "household_id": 2,
+      "device_id": 2,
+      "alert_id": null,
+      "ts": "2026-11-25T04:05:50Z",
+      "kind": "cooking_ended",
+      "severity": "resolved",
+      "text": "Stove cooled down at {at}, after about 34 minutes of cooking.",
+      "data": {
+       "duration_s": 2010
+      }
+     },
+     {
+      "id": 42,
+      "household_id": 2,
+      "device_id": 2,
+      "alert_id": 5,
+      "ts": "2026-11-25T04:00:50Z",
+      "kind": "alert_resolved",
+      "severity": "resolved",
+      "text": "Resolved at {at}: someone came back to the kitchen.",
+      "data": {
+       "by": "presence"
+      }
+     },
+     {
+      "id": 41,
+      "household_id": 2,
+      "device_id": 2,
+      "alert_id": 5,
+      "ts": "2026-11-25T03:57:20Z",
+      "kind": "alert_acknowledged",
+      "severity": "info",
+      "text": "Amina is calling at {at}.",
+      "data": {
+       "who": "Amina",
+       "ack_kind": "calling"
+      }
+     },
+     {
+      "id": 40,
+      "household_id": 2,
+      "device_id": 2,
+      "alert_id": 5,
+      "ts": "2026-11-25T03:56:10Z",
+      "kind": "alert_family",
+      "severity": "attention",
+      "text": "At {at} StillHot let Amina and Ruth know.",
+      "data": {
+       "names": "Amina and Ruth",
+       "step": "all"
+      }
+     },
+     {
+      "id": 39,
+      "household_id": 2,
+      "device_id": 2,
+      "alert_id": 5,
+      "ts": "2026-11-25T03:54:10Z",
+      "kind": "alert_family",
+      "severity": "attention",
+      "text": "At {at} StillHot let Amina know.",
+      "data": {
+       "names": "Amina",
+       "step": "primary"
+      }
+     },
+     {
+      "id": 38,
+      "household_id": 2,
+      "device_id": 2,
+      "alert_id": 5,
+      "ts": "2026-11-25T03:51:10Z",
+      "kind": "alert_local",
+      "severity": "attention",
+      "text": "At {at} the stove had been hot with no one around for 11 minutes. StillHot chimed in the kitchen.",
+      "data": {
+       "absent_s": 660
+      }
+     },
+     {
+      "id": 37,
+      "household_id": 2,
+      "device_id": 2,
+      "alert_id": null,
+      "ts": "2026-11-25T03:32:50Z",
+      "kind": "cooking_started",
+      "severity": "info",
+      "text": "Stove got hot at {at}. Aunt Grace was in the kitchen.",
+      "data": {
+       "attended": true
+      }
+     },
+     {
+      "id": 23,
+      "household_id": 2,
+      "device_id": 2,
+      "alert_id": null,
+      "ts": "2026-11-23T14:00:10Z",
+      "kind": "cooking_ended",
+      "severity": "resolved",
+      "text": "Stove cooled down at {at}, after about 27 minutes of cooking.",
+      "data": {
+       "duration_s": 1600
+      }
+     },
+     {
+      "id": 22,
+      "household_id": 2,
+      "device_id": 2,
+      "alert_id": null,
+      "ts": "2026-11-23T13:34:00Z",
+      "kind": "cooking_started",
+      "severity": "info",
+      "text": "Stove got hot at {at}. Aunt Grace was in the kitchen.",
+      "data": {
+       "attended": true
+      }
+     },
+     {
+      "id": 12,
+      "household_id": 2,
+      "device_id": 2,
+      "alert_id": null,
+      "ts": "2026-11-21T12:48:10Z",
+      "kind": "cooking_ended",
+      "severity": "resolved",
+      "text": "Stove cooled down at {at}, after about 15 minutes of cooking.",
+      "data": {
+       "duration_s": 920
+      }
+     },
+     {
+      "id": 11,
+      "household_id": 2,
+      "device_id": 2,
+      "alert_id": null,
+      "ts": "2026-11-21T12:33:20Z",
+      "kind": "cooking_started",
+      "severity": "info",
+      "text": "Stove got hot at {at}. Aunt Grace was in the kitchen.",
+      "data": {
+       "attended": true
+      }
+     },
+     {
+      "id": 4,
+      "household_id": 2,
+      "device_id": 2,
+      "alert_id": null,
+      "ts": "2026-11-20T17:30:10Z",
+      "kind": "cooking_ended",
+      "severity": "resolved",
+      "text": "Stove cooled down at {at}, after about 27 minutes of cooking.",
+      "data": {
+       "duration_s": 1600
+      }
+     },
+     {
+      "id": 3,
+      "household_id": 2,
+      "device_id": 2,
+      "alert_id": null,
+      "ts": "2026-11-20T17:04:00Z",
+      "kind": "cooking_started",
+      "severity": "info",
+      "text": "Stove got hot at {at}. Aunt Grace was in the kitchen.",
+      "data": {
+       "attended": true
+      }
+     }
+    ],
+    "alerts_active": [],
+    "members": [
+     {
+      "id": 4,
+      "household_id": 2,
+      "user_id": 1,
+      "display_name": "Amina",
+      "role": "caregiver",
+      "relationship": "niece",
+      "email": "amina@example.com",
+      "phone": null,
+      "escalation_order": 0,
+      "receives_alerts": true,
+      "quiet_start": null,
+      "quiet_end": null,
+      "weekly_summary": true
+     },
+     {
+      "id": 5,
+      "household_id": 2,
+      "user_id": null,
+      "display_name": "Ruth",
+      "role": "owner",
+      "relationship": "daughter",
+      "email": "ruth@example.com",
+      "phone": "+1-555-0102",
+      "escalation_order": 1,
+      "receives_alerts": true,
+      "quiet_start": null,
+      "quiet_end": null,
+      "weekly_summary": true
+     }
+    ],
+    "summary": {
+     "household_id": 2,
+     "period_start": "2026-11-19T22:35:50Z",
+     "period_end": "2026-11-26T22:35:50Z",
+     "cooking_sessions": 6,
+     "attended_sessions": 6,
+     "chimes": 1,
+     "family_alerts": 1,
+     "resolved_by": {
+      "presence": 1
+     },
+     "false_alarms": 0,
+     "device_offline_events": 0,
+     "headline": "1 time this week, StillHot asked the family to check in",
+     "body": "6 cooking sessions, 6 with someone in the kitchen when the stove got hot.\n1 reminder chime; 1 resolved in the kitchen.\nStillHot shows cooking events, never minute-by-minute activity."
+    },
+    "consent": {
+     "id": 2,
+     "household_id": 2,
+     "parent_name": "Grace",
+     "method": "in_person",
+     "consented_at": "2026-11-19T11:00:00Z",
+     "notes": "Explained in person: what it senses, who gets alerts, how to unplug it."
+    }
+   },
+   "3": {
+    "household": {
+     "id": 3,
+     "name": "Daniel's condo",
+     "parent_label": "You",
+     "parent_name": "Daniel",
+     "timezone": "America/Toronto",
+     "plan": "basic",
+     "weekly_summary_day": 0,
+     "sandbox": false,
+     "consent_recorded": false,
+     "status": "idle"
+    },
+    "devices": [
+     {
+      "id": 3,
+      "serial": "demo-0003",
+      "household_id": 3,
+      "name": "Condo kitchen",
+      "connectivity": "wifi",
+      "power": "usb",
+      "firmware_version": "sim-1.0.0",
+      "simulated": true,
+      "state": "IDLE",
+      "status": "idle",
+      "status_label": "Idle",
+      "surface_c": 22.0,
+      "ambient_c": 22.0,
+      "battery_pct": null,
+      "online": true,
+      "last_seen_at": "2026-11-26T22:35:50Z",
+      "mount_height_cm": 65,
+      "mount_angle_deg": 10
+     }
+    ],
+    "events": [
+     {
+      "id": 60,
+      "household_id": 3,
+      "device_id": 3,
+      "alert_id": null,
+      "ts": "2026-11-26T17:26:50Z",
+      "kind": "cooking_ended",
+      "severity": "resolved",
+      "text": "Stove cooled down at {at}, after about 25 minutes of cooking.",
+      "data": {
+       "duration_s": 1490
+      }
+     },
+     {
+      "id": 59,
+      "household_id": 3,
+      "device_id": 3,
+      "alert_id": 7,
+      "ts": "2026-11-26T17:24:50Z",
+      "kind": "alert_resolved",
+      "severity": "resolved",
+      "text": "Resolved at {at}: someone came back to the kitchen.",
+      "data": {
+       "by": "presence"
+      }
+     },
+     {
+      "id": 58,
+      "household_id": 3,
+      "device_id": 3,
+      "alert_id": 7,
+      "ts": "2026-11-26T17:24:20Z",
+      "kind": "alert_family",
+      "severity": "attention",
+      "text": "At {at} StillHot let Daniel know.",
+      "data": {
+       "names": "Daniel",
+       "step": "primary"
+      }
+     },
+     {
+      "id": 57,
+      "household_id": 3,
+      "device_id": 3,
+      "alert_id": 7,
+      "ts": "2026-11-26T17:21:20Z",
+      "kind": "alert_local",
+      "severity": "attention",
+      "text": "At {at} the stove had been hot with no one around for 6 minutes. StillHot chimed in the kitchen.",
+      "data": {
+       "absent_s": 380
+      }
+     },
+     {
+      "id": 56,
+      "household_id": 3,
+      "device_id": 3,
+      "alert_id": null,
+      "ts": "2026-11-26T17:02:30Z",
+      "kind": "cooking_started",
+      "severity": "info",
+      "text": "Stove got hot at {at}. You were in the kitchen.",
+      "data": {
+       "attended": true
+      }
+     },
+     {
+      "id": 53,
+      "household_id": 3,
+      "device_id": 3,
+      "alert_id": null,
+      "ts": "2026-11-26T00:23:50Z",
+      "kind": "cooking_ended",
+      "severity": "resolved",
+      "text": "Stove cooled down at {at}, after about 22 minutes of cooking.",
+      "data": {
+       "duration_s": 1340
+      }
+     },
+     {
+      "id": 52,
+      "household_id": 3,
+      "device_id": 3,
+      "alert_id": 6,
+      "ts": "2026-11-26T00:10:10Z",
+      "kind": "alert_resolved",
+      "severity": "resolved",
+      "text": "Resolved at {at}: someone came back to the kitchen.",
+      "data": {
+       "by": "presence"
+      }
+     },
+     {
+      "id": 51,
+      "household_id": 3,
+      "device_id": 3,
+      "alert_id": 6,
+      "ts": "2026-11-26T00:09:30Z",
+      "kind": "alert_family",
+      "severity": "attention",
+      "text": "At {at} StillHot let Daniel and Amina know.",
+      "data": {
+       "names": "Daniel and Amina",
+       "step": "all"
+      }
+     },
+     {
+      "id": 50,
+      "household_id": 3,
+      "device_id": 3,
+      "alert_id": 6,
+      "ts": "2026-11-26T00:07:30Z",
+      "kind": "alert_family",
+      "severity": "attention",
+      "text": "At {at} StillHot let Daniel know.",
+      "data": {
+       "names": "Daniel",
+       "step": "primary"
+      }
+     },
+     {
+      "id": 49,
+      "household_id": 3,
+      "device_id": 3,
+      "alert_id": 6,
+      "ts": "2026-11-26T00:04:30Z",
+      "kind": "alert_local",
+      "severity": "attention",
+      "text": "At {at} the stove had been hot with no one around for 2 minutes. StillHot chimed in the kitchen.",
+      "data": {
+       "absent_s": 130
+      }
+     },
+     {
+      "id": 48,
+      "household_id": 3,
+      "device_id": 3,
+      "alert_id": null,
+      "ts": "2026-11-26T00:02:00Z",
+      "kind": "cooking_started",
+      "severity": "info",
+      "text": "Stove got hot at {at}. You were in the kitchen.",
+      "data": {
+       "attended": true
+      }
+     },
+     {
+      "id": 32,
+      "household_id": 3,
+      "device_id": 3,
+      "alert_id": null,
+      "ts": "2026-11-24T16:59:50Z",
+      "kind": "cooking_ended",
+      "severity": "resolved",
+      "text": "Stove cooled down at {at}, after about 28 minutes of cooking.",
+      "data": {
+       "duration_s": 1690
+      }
+     },
+     {
+      "id": 31,
+      "household_id": 3,
+      "device_id": 3,
+      "alert_id": null,
+      "ts": "2026-11-24T16:32:10Z",
+      "kind": "cooking_started",
+      "severity": "info",
+      "text": "Stove got hot at {at}. You were in the kitchen.",
+      "data": {
+       "attended": true
+      }
+     },
+     {
+      "id": 21,
+      "household_id": 3,
+      "device_id": 3,
+      "alert_id": null,
+      "ts": "2026-11-22T23:26:50Z",
+      "kind": "cooking_ended",
+      "severity": "resolved",
+      "text": "Stove cooled down at {at}, after about 25 minutes of cooking.",
+      "data": {
+       "duration_s": 1490
+      }
+     },
+     {
+      "id": 20,
+      "household_id": 3,
+      "device_id": 3,
+      "alert_id": 2,
+      "ts": "2026-11-22T23:24:50Z",
+      "kind": "alert_resolved",
+      "severity": "resolved",
+      "text": "Resolved at {at}: someone came back to the kitchen.",
+      "data": {
+       "by": "presence"
+      }
+     },
+     {
+      "id": 19,
+      "household_id": 3,
+      "device_id": 3,
+      "alert_id": 2,
+      "ts": "2026-11-22T23:24:20Z",
+      "kind": "alert_family",
+      "severity": "attention",
+      "text": "At {at} StillHot let Daniel know.",
+      "data": {
+       "names": "Daniel",
+       "step": "primary"
+      }
+     },
+     {
+      "id": 18,
+      "household_id": 3,
+      "device_id": 3,
+      "alert_id": 2,
+      "ts": "2026-11-22T23:21:20Z",
+      "kind": "alert_local",
+      "severity": "attention",
+      "text": "At {at} the stove had been hot with no one around for 6 minutes. StillHot chimed in the kitchen.",
+      "data": {
+       "absent_s": 380
+      }
+     },
+     {
+      "id": 17,
+      "household_id": 3,
+      "device_id": 3,
+      "alert_id": null,
+      "ts": "2026-11-22T23:02:30Z",
+      "kind": "cooking_started",
+      "severity": "info",
+      "text": "Stove got hot at {at}. You were in the kitchen.",
+      "data": {
+       "attended": true
+      }
+     },
+     {
+      "id": 10,
+      "household_id": 3,
+      "device_id": 3,
+      "alert_id": null,
+      "ts": "2026-11-20T23:53:50Z",
+      "kind": "cooking_ended",
+      "severity": "resolved",
+      "text": "Stove cooled down at {at}, after about 22 minutes of cooking.",
+      "data": {
+       "duration_s": 1340
+      }
+     },
+     {
+      "id": 9,
+      "household_id": 3,
+      "device_id": 3,
+      "alert_id": 1,
+      "ts": "2026-11-20T23:40:10Z",
+      "kind": "alert_resolved",
+      "severity": "resolved",
+      "text": "Resolved at {at}: someone came back to the kitchen.",
+      "data": {
+       "by": "presence"
+      }
+     },
+     {
+      "id": 8,
+      "household_id": 3,
+      "device_id": 3,
+      "alert_id": 1,
+      "ts": "2026-11-20T23:39:30Z",
+      "kind": "alert_family",
+      "severity": "attention",
+      "text": "At {at} StillHot let Daniel and Amina know.",
+      "data": {
+       "names": "Daniel and Amina",
+       "step": "all"
+      }
+     },
+     {
+      "id": 7,
+      "household_id": 3,
+      "device_id": 3,
+      "alert_id": 1,
+      "ts": "2026-11-20T23:37:30Z",
+      "kind": "alert_family",
+      "severity": "attention",
+      "text": "At {at} StillHot let Daniel know.",
+      "data": {
+       "names": "Daniel",
+       "step": "primary"
+      }
+     },
+     {
+      "id": 6,
+      "household_id": 3,
+      "device_id": 3,
+      "alert_id": 1,
+      "ts": "2026-11-20T23:34:30Z",
+      "kind": "alert_local",
+      "severity": "attention",
+      "text": "At {at} the stove had been hot with no one around for 2 minutes. StillHot chimed in the kitchen.",
+      "data": {
+       "absent_s": 130
+      }
+     },
+     {
+      "id": 5,
+      "household_id": 3,
+      "device_id": 3,
+      "alert_id": null,
+      "ts": "2026-11-20T23:32:00Z",
+      "kind": "cooking_started",
+      "severity": "info",
+      "text": "Stove got hot at {at}. You were in the kitchen.",
+      "data": {
+       "attended": true
+      }
+     }
+    ],
+    "alerts_active": [],
+    "members": [
+     {
+      "id": 6,
+      "household_id": 3,
+      "user_id": null,
+      "display_name": "Daniel",
+      "role": "owner",
+      "relationship": "self",
+      "email": "daniel@example.com",
+      "phone": null,
+      "escalation_order": 0,
+      "receives_alerts": true,
+      "quiet_start": null,
+      "quiet_end": null,
+      "weekly_summary": true
+     },
+     {
+      "id": 7,
+      "household_id": 3,
+      "user_id": 1,
+      "display_name": "Amina",
+      "role": "viewer",
+      "relationship": "friend (demo viewer)",
+      "email": "amina@example.com",
+      "phone": null,
+      "escalation_order": 1,
+      "receives_alerts": true,
+      "quiet_start": null,
+      "quiet_end": null,
+      "weekly_summary": true
+     }
+    ],
+    "summary": {
+     "household_id": 3,
+     "period_start": "2026-11-19T22:35:50Z",
+     "period_end": "2026-11-26T22:35:50Z",
+     "cooking_sessions": 5,
+     "attended_sessions": 5,
+     "chimes": 4,
+     "family_alerts": 4,
+     "resolved_by": {
+      "presence": 4
+     },
+     "false_alarms": 0,
+     "device_offline_events": 0,
+     "headline": "4 times this week, StillHot asked the family to check in",
+     "body": "5 cooking sessions, 5 with someone in the kitchen when the stove got hot.\n4 reminder chimes; 4 resolved in the kitchen.\nStillHot shows cooking events, never minute-by-minute activity."
+    },
+    "consent": null
+   }
+  }
+ },
+ "templates": {
+  "1": {
+   "test_alert": "Test message sent at {at}.",
+   "consent_recorded": "Dad agreed to StillHot at {at}."
+  },
+  "2": {
+   "test_alert": "Test message sent at {at}.",
+   "consent_recorded": "Aunt Grace agreed to StillHot at {at}."
+  },
+  "3": {
+   "test_alert": "Test message sent at {at}.",
+   "consent_recorded": "You agreed to StillHot at {at}."
+  }
+ },
+ "after_ack": {
+  "acknowledge": {
+   "alert_id": 8,
+   "households": [
+    {
+     "id": 1,
+     "name": "Dad's place",
+     "parent_label": "Dad",
+     "parent_name": "Yusuf",
+     "timezone": "America/Toronto",
+     "plan": "basic",
+     "weekly_summary_day": 0,
+     "sandbox": false,
+     "consent_recorded": true,
+     "status": "attention"
+    },
+    {
+     "id": 2,
+     "name": "Aunt Grace's apartment",
+     "parent_label": "Aunt Grace",
+     "parent_name": "Grace",
+     "timezone": "America/Toronto",
+     "plan": "alert_plan",
+     "weekly_summary_day": 0,
+     "sandbox": false,
+     "consent_recorded": true,
+     "status": "idle"
+    },
+    {
+     "id": 3,
+     "name": "Daniel's condo",
+     "parent_label": "You",
+     "parent_name": "Daniel",
+     "timezone": "America/Toronto",
+     "plan": "basic",
+     "weekly_summary_day": 0,
+     "sandbox": false,
+     "consent_recorded": false,
+     "status": "idle"
+    }
+   ],
+   "per_household": {
+    "1": {
+     "household": {
+      "id": 1,
+      "name": "Dad's place",
+      "parent_label": "Dad",
+      "parent_name": "Yusuf",
+      "timezone": "America/Toronto",
+      "plan": "basic",
+      "weekly_summary_day": 0,
+      "sandbox": false,
+      "consent_recorded": true,
+      "status": "attention"
+     },
+     "devices": [
+      {
+       "id": 1,
+       "serial": "demo-0001",
+       "household_id": 1,
+       "name": "Kitchen",
+       "connectivity": "wifi",
+       "power": "usb",
+       "firmware_version": "sim-1.0.0",
+       "simulated": true,
+       "state": "ACKNOWLEDGED",
+       "status": "attention",
+       "status_label": "Attention, acknowledged",
+       "surface_c": 110.0,
+       "ambient_c": 22.0,
+       "battery_pct": null,
+       "online": true,
+       "last_seen_at": "2026-11-26T22:36:00Z",
+       "mount_height_cm": 65,
+       "mount_angle_deg": 10
+      }
+     ],
+     "events": [
+      {
+       "id": 64,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 8,
+       "ts": "2026-11-26T22:35:50Z",
+       "kind": "alert_acknowledged",
+       "severity": "info",
+       "text": "Amina acknowledged the alert at {at}.",
+       "data": {
+        "who": "Amina",
+        "ack_kind": "acknowledge"
+       }
+      },
+      {
+       "id": 63,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 8,
+       "ts": "2026-11-26T22:34:50Z",
+       "kind": "alert_family",
+       "severity": "attention",
+       "text": "At {at} StillHot let Amina know.",
+       "data": {
+        "names": "Amina",
+        "step": "primary"
+       }
+      },
+      {
+       "id": 62,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 8,
+       "ts": "2026-11-26T22:31:50Z",
+       "kind": "alert_local",
+       "severity": "attention",
+       "text": "At {at} the stove had been hot with no one around for 5 minutes. StillHot chimed in the kitchen.",
+       "data": {
+        "absent_s": 300
+       }
+      },
+      {
+       "id": 61,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-26T22:22:40Z",
+       "kind": "cooking_started",
+       "severity": "info",
+       "text": "Stove got hot at {at}. Dad was in the kitchen.",
+       "data": {
+        "attended": true
+       }
+      },
+      {
+       "id": 45,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-25T13:23:30Z",
+       "kind": "cooking_ended",
+       "severity": "resolved",
+       "text": "Stove cooled down at {at}, after about 22 minutes of cooking.",
+       "data": {
+        "duration_s": 1300
+       }
+      },
+      {
+       "id": 44,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-25T13:02:20Z",
+       "kind": "cooking_started",
+       "severity": "info",
+       "text": "Stove got hot at {at}. Dad was in the kitchen.",
+       "data": {
+        "attended": true
+       }
+      },
+      {
+       "id": 36,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-24T22:23:30Z",
+       "kind": "cooking_ended",
+       "severity": "resolved",
+       "text": "Stove cooled down at {at}, after about 20 minutes of cooking.",
+       "data": {
+        "duration_s": 1230
+       }
+      },
+      {
+       "id": 35,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 4,
+       "ts": "2026-11-24T22:18:10Z",
+       "kind": "alert_resolved",
+       "severity": "resolved",
+       "text": "Resolved at {at}: Dad pressed “I'm here”.",
+       "data": {
+        "by": "button"
+       }
+      },
+      {
+       "id": 34,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 4,
+       "ts": "2026-11-24T22:17:30Z",
+       "kind": "alert_local",
+       "severity": "attention",
+       "text": "At {at} the stove had been hot with no one around for 5 minutes. StillHot chimed in the kitchen.",
+       "data": {
+        "absent_s": 300
+       }
+      },
+      {
+       "id": 33,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-24T22:03:30Z",
+       "kind": "cooking_started",
+       "severity": "info",
+       "text": "Stove got hot at {at}. Dad was in the kitchen.",
+       "data": {
+        "attended": true
+       }
+      },
+      {
+       "id": 30,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-23T23:13:50Z",
+       "kind": "cooking_ended",
+       "severity": "resolved",
+       "text": "Stove cooled down at {at}, after about 32 minutes of cooking.",
+       "data": {
+        "duration_s": 1900
+       }
+      },
+      {
+       "id": 29,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 3,
+       "ts": "2026-11-23T23:05:10Z",
+       "kind": "alert_resolved",
+       "severity": "resolved",
+       "text": "Resolved at {at}: someone came back to the kitchen.",
+       "data": {
+        "by": "presence"
+       }
+      },
+      {
+       "id": 28,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 3,
+       "ts": "2026-11-23T23:00:50Z",
+       "kind": "alert_acknowledged",
+       "severity": "info",
+       "text": "Amina acknowledged the alert at {at}.",
+       "data": {
+        "who": "Amina",
+        "ack_kind": "acknowledge"
+       }
+      },
+      {
+       "id": 27,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 3,
+       "ts": "2026-11-23T22:56:50Z",
+       "kind": "alert_family",
+       "severity": "attention",
+       "text": "At {at} StillHot let Amina, Omar and Lena know.",
+       "data": {
+        "names": "Amina, Omar and Lena",
+        "step": "all"
+       }
+      },
+      {
+       "id": 26,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 3,
+       "ts": "2026-11-23T22:54:50Z",
+       "kind": "alert_family",
+       "severity": "attention",
+       "text": "At {at} StillHot let Amina know.",
+       "data": {
+        "names": "Amina",
+        "step": "primary"
+       }
+      },
+      {
+       "id": 25,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 3,
+       "ts": "2026-11-23T22:51:50Z",
+       "kind": "alert_local",
+       "severity": "attention",
+       "text": "At {at} the stove had been hot with no one around for 5 minutes. StillHot chimed in the kitchen.",
+       "data": {
+        "absent_s": 300
+       }
+      },
+      {
+       "id": 24,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-23T22:42:40Z",
+       "kind": "cooking_started",
+       "severity": "info",
+       "text": "Stove got hot at {at}. Dad was in the kitchen.",
+       "data": {
+        "attended": true
+       }
+      },
+      {
+       "id": 16,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-22T17:30:30Z",
+       "kind": "cooking_ended",
+       "severity": "resolved",
+       "text": "Stove cooled down at {at}, after about 29 minutes of cooking.",
+       "data": {
+        "duration_s": 1720
+       }
+      },
+      {
+       "id": 15,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-22T17:02:20Z",
+       "kind": "cooking_started",
+       "severity": "info",
+       "text": "Stove got hot at {at}. Dad was in the kitchen.",
+       "data": {
+        "attended": true
+       }
+      },
+      {
+       "id": 14,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-21T22:53:30Z",
+       "kind": "cooking_ended",
+       "severity": "resolved",
+       "text": "Stove cooled down at {at}, after about 22 minutes of cooking.",
+       "data": {
+        "duration_s": 1300
+       }
+      },
+      {
+       "id": 13,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-21T22:32:20Z",
+       "kind": "cooking_started",
+       "severity": "info",
+       "text": "Stove got hot at {at}. Dad was in the kitchen.",
+       "data": {
+        "attended": true
+       }
+      },
+      {
+       "id": 2,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-20T13:23:30Z",
+       "kind": "cooking_ended",
+       "severity": "resolved",
+       "text": "Stove cooled down at {at}, after about 22 minutes of cooking.",
+       "data": {
+        "duration_s": 1300
+       }
+      },
+      {
+       "id": 1,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-20T13:02:20Z",
+       "kind": "cooking_started",
+       "severity": "info",
+       "text": "Stove got hot at {at}. Dad was in the kitchen.",
+       "data": {
+        "attended": true
+       }
+      }
+     ],
+     "alerts_active": [
+      {
+       "id": 8,
+       "household_id": 1,
+       "device_id": 1,
+       "status": "acknowledged",
+       "opened_at": "2026-11-26T22:31:50Z",
+       "highest_step": "primary",
+       "acknowledged_at": "2026-11-26T22:35:50Z",
+       "acknowledged_by_member_id": 1,
+       "ack_kind": "acknowledge",
+       "resolved_at": null,
+       "resolved_by": null,
+       "rearm_count": 0,
+       "headline": "Dad's stove is still hot (acknowledged)"
+      }
+     ],
+     "members": [
+      {
+       "id": 1,
+       "household_id": 1,
+       "user_id": 1,
+       "display_name": "Amina",
+       "role": "owner",
+       "relationship": "daughter",
+       "email": "amina@example.com",
+       "phone": null,
+       "escalation_order": 0,
+       "receives_alerts": true,
+       "quiet_start": null,
+       "quiet_end": null,
+       "weekly_summary": true
+      },
+      {
+       "id": 2,
+       "household_id": 1,
+       "user_id": null,
+       "display_name": "Omar",
+       "role": "caregiver",
+       "relationship": "son",
+       "email": "omar@example.com",
+       "phone": "+1-555-0100",
+       "escalation_order": 1,
+       "receives_alerts": true,
+       "quiet_start": "23:00",
+       "quiet_end": "07:00",
+       "weekly_summary": true
+      },
+      {
+       "id": 3,
+       "household_id": 1,
+       "user_id": null,
+       "display_name": "Lena",
+       "role": "viewer",
+       "relationship": "neighbour",
+       "email": null,
+       "phone": "+1-555-0101",
+       "escalation_order": 2,
+       "receives_alerts": true,
+       "quiet_start": "22:00",
+       "quiet_end": "08:00",
+       "weekly_summary": true
+      }
+     ],
+     "summary": {
+      "household_id": 1,
+      "period_start": "2026-11-19T22:36:00Z",
+      "period_end": "2026-11-26T22:36:00Z",
+      "cooking_sessions": 7,
+      "attended_sessions": 7,
+      "chimes": 3,
+      "family_alerts": 2,
+      "resolved_by": {
+       "presence": 1,
+       "button": 1
+      },
+      "false_alarms": 0,
+      "device_offline_events": 0,
+      "headline": "2 times this week, StillHot asked the family to check in",
+      "body": "7 cooking sessions, 7 with someone in the kitchen when the stove got hot.\n3 reminder chimes; 2 resolved in the kitchen.\nStillHot shows cooking events, never minute-by-minute activity."
+     },
+     "consent": {
+      "id": 1,
+      "household_id": 1,
+      "parent_name": "Yusuf",
+      "method": "in_person",
+      "consented_at": "2026-11-19T11:00:00Z",
+      "notes": "Explained in person: what it senses, who gets alerts, how to unplug it."
+     }
+    }
+   }
+  },
+  "calling": {
+   "alert_id": 8,
+   "households": [
+    {
+     "id": 1,
+     "name": "Dad's place",
+     "parent_label": "Dad",
+     "parent_name": "Yusuf",
+     "timezone": "America/Toronto",
+     "plan": "basic",
+     "weekly_summary_day": 0,
+     "sandbox": false,
+     "consent_recorded": true,
+     "status": "attention"
+    },
+    {
+     "id": 2,
+     "name": "Aunt Grace's apartment",
+     "parent_label": "Aunt Grace",
+     "parent_name": "Grace",
+     "timezone": "America/Toronto",
+     "plan": "alert_plan",
+     "weekly_summary_day": 0,
+     "sandbox": false,
+     "consent_recorded": true,
+     "status": "idle"
+    },
+    {
+     "id": 3,
+     "name": "Daniel's condo",
+     "parent_label": "You",
+     "parent_name": "Daniel",
+     "timezone": "America/Toronto",
+     "plan": "basic",
+     "weekly_summary_day": 0,
+     "sandbox": false,
+     "consent_recorded": false,
+     "status": "idle"
+    }
+   ],
+   "per_household": {
+    "1": {
+     "household": {
+      "id": 1,
+      "name": "Dad's place",
+      "parent_label": "Dad",
+      "parent_name": "Yusuf",
+      "timezone": "America/Toronto",
+      "plan": "basic",
+      "weekly_summary_day": 0,
+      "sandbox": false,
+      "consent_recorded": true,
+      "status": "attention"
+     },
+     "devices": [
+      {
+       "id": 1,
+       "serial": "demo-0001",
+       "household_id": 1,
+       "name": "Kitchen",
+       "connectivity": "wifi",
+       "power": "usb",
+       "firmware_version": "sim-1.0.0",
+       "simulated": true,
+       "state": "ACKNOWLEDGED",
+       "status": "attention",
+       "status_label": "Attention, acknowledged",
+       "surface_c": 110.0,
+       "ambient_c": 22.0,
+       "battery_pct": null,
+       "online": true,
+       "last_seen_at": "2026-11-26T22:36:00Z",
+       "mount_height_cm": 65,
+       "mount_angle_deg": 10
+      }
+     ],
+     "events": [
+      {
+       "id": 64,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 8,
+       "ts": "2026-11-26T22:35:50Z",
+       "kind": "alert_acknowledged",
+       "severity": "info",
+       "text": "Amina is calling at {at}.",
+       "data": {
+        "who": "Amina",
+        "ack_kind": "calling"
+       }
+      },
+      {
+       "id": 63,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 8,
+       "ts": "2026-11-26T22:34:50Z",
+       "kind": "alert_family",
+       "severity": "attention",
+       "text": "At {at} StillHot let Amina know.",
+       "data": {
+        "names": "Amina",
+        "step": "primary"
+       }
+      },
+      {
+       "id": 62,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 8,
+       "ts": "2026-11-26T22:31:50Z",
+       "kind": "alert_local",
+       "severity": "attention",
+       "text": "At {at} the stove had been hot with no one around for 5 minutes. StillHot chimed in the kitchen.",
+       "data": {
+        "absent_s": 300
+       }
+      },
+      {
+       "id": 61,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-26T22:22:40Z",
+       "kind": "cooking_started",
+       "severity": "info",
+       "text": "Stove got hot at {at}. Dad was in the kitchen.",
+       "data": {
+        "attended": true
+       }
+      },
+      {
+       "id": 45,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-25T13:23:30Z",
+       "kind": "cooking_ended",
+       "severity": "resolved",
+       "text": "Stove cooled down at {at}, after about 22 minutes of cooking.",
+       "data": {
+        "duration_s": 1300
+       }
+      },
+      {
+       "id": 44,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-25T13:02:20Z",
+       "kind": "cooking_started",
+       "severity": "info",
+       "text": "Stove got hot at {at}. Dad was in the kitchen.",
+       "data": {
+        "attended": true
+       }
+      },
+      {
+       "id": 36,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-24T22:23:30Z",
+       "kind": "cooking_ended",
+       "severity": "resolved",
+       "text": "Stove cooled down at {at}, after about 20 minutes of cooking.",
+       "data": {
+        "duration_s": 1230
+       }
+      },
+      {
+       "id": 35,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 4,
+       "ts": "2026-11-24T22:18:10Z",
+       "kind": "alert_resolved",
+       "severity": "resolved",
+       "text": "Resolved at {at}: Dad pressed “I'm here”.",
+       "data": {
+        "by": "button"
+       }
+      },
+      {
+       "id": 34,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 4,
+       "ts": "2026-11-24T22:17:30Z",
+       "kind": "alert_local",
+       "severity": "attention",
+       "text": "At {at} the stove had been hot with no one around for 5 minutes. StillHot chimed in the kitchen.",
+       "data": {
+        "absent_s": 300
+       }
+      },
+      {
+       "id": 33,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-24T22:03:30Z",
+       "kind": "cooking_started",
+       "severity": "info",
+       "text": "Stove got hot at {at}. Dad was in the kitchen.",
+       "data": {
+        "attended": true
+       }
+      },
+      {
+       "id": 30,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-23T23:13:50Z",
+       "kind": "cooking_ended",
+       "severity": "resolved",
+       "text": "Stove cooled down at {at}, after about 32 minutes of cooking.",
+       "data": {
+        "duration_s": 1900
+       }
+      },
+      {
+       "id": 29,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 3,
+       "ts": "2026-11-23T23:05:10Z",
+       "kind": "alert_resolved",
+       "severity": "resolved",
+       "text": "Resolved at {at}: someone came back to the kitchen.",
+       "data": {
+        "by": "presence"
+       }
+      },
+      {
+       "id": 28,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 3,
+       "ts": "2026-11-23T23:00:50Z",
+       "kind": "alert_acknowledged",
+       "severity": "info",
+       "text": "Amina acknowledged the alert at {at}.",
+       "data": {
+        "who": "Amina",
+        "ack_kind": "acknowledge"
+       }
+      },
+      {
+       "id": 27,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 3,
+       "ts": "2026-11-23T22:56:50Z",
+       "kind": "alert_family",
+       "severity": "attention",
+       "text": "At {at} StillHot let Amina, Omar and Lena know.",
+       "data": {
+        "names": "Amina, Omar and Lena",
+        "step": "all"
+       }
+      },
+      {
+       "id": 26,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 3,
+       "ts": "2026-11-23T22:54:50Z",
+       "kind": "alert_family",
+       "severity": "attention",
+       "text": "At {at} StillHot let Amina know.",
+       "data": {
+        "names": "Amina",
+        "step": "primary"
+       }
+      },
+      {
+       "id": 25,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 3,
+       "ts": "2026-11-23T22:51:50Z",
+       "kind": "alert_local",
+       "severity": "attention",
+       "text": "At {at} the stove had been hot with no one around for 5 minutes. StillHot chimed in the kitchen.",
+       "data": {
+        "absent_s": 300
+       }
+      },
+      {
+       "id": 24,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-23T22:42:40Z",
+       "kind": "cooking_started",
+       "severity": "info",
+       "text": "Stove got hot at {at}. Dad was in the kitchen.",
+       "data": {
+        "attended": true
+       }
+      },
+      {
+       "id": 16,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-22T17:30:30Z",
+       "kind": "cooking_ended",
+       "severity": "resolved",
+       "text": "Stove cooled down at {at}, after about 29 minutes of cooking.",
+       "data": {
+        "duration_s": 1720
+       }
+      },
+      {
+       "id": 15,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-22T17:02:20Z",
+       "kind": "cooking_started",
+       "severity": "info",
+       "text": "Stove got hot at {at}. Dad was in the kitchen.",
+       "data": {
+        "attended": true
+       }
+      },
+      {
+       "id": 14,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-21T22:53:30Z",
+       "kind": "cooking_ended",
+       "severity": "resolved",
+       "text": "Stove cooled down at {at}, after about 22 minutes of cooking.",
+       "data": {
+        "duration_s": 1300
+       }
+      },
+      {
+       "id": 13,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-21T22:32:20Z",
+       "kind": "cooking_started",
+       "severity": "info",
+       "text": "Stove got hot at {at}. Dad was in the kitchen.",
+       "data": {
+        "attended": true
+       }
+      },
+      {
+       "id": 2,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-20T13:23:30Z",
+       "kind": "cooking_ended",
+       "severity": "resolved",
+       "text": "Stove cooled down at {at}, after about 22 minutes of cooking.",
+       "data": {
+        "duration_s": 1300
+       }
+      },
+      {
+       "id": 1,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-20T13:02:20Z",
+       "kind": "cooking_started",
+       "severity": "info",
+       "text": "Stove got hot at {at}. Dad was in the kitchen.",
+       "data": {
+        "attended": true
+       }
+      }
+     ],
+     "alerts_active": [
+      {
+       "id": 8,
+       "household_id": 1,
+       "device_id": 1,
+       "status": "acknowledged",
+       "opened_at": "2026-11-26T22:31:50Z",
+       "highest_step": "primary",
+       "acknowledged_at": "2026-11-26T22:35:50Z",
+       "acknowledged_by_member_id": 1,
+       "ack_kind": "calling",
+       "resolved_at": null,
+       "resolved_by": null,
+       "rearm_count": 0,
+       "headline": "Dad's stove is still hot (acknowledged)"
+      }
+     ],
+     "members": [
+      {
+       "id": 1,
+       "household_id": 1,
+       "user_id": 1,
+       "display_name": "Amina",
+       "role": "owner",
+       "relationship": "daughter",
+       "email": "amina@example.com",
+       "phone": null,
+       "escalation_order": 0,
+       "receives_alerts": true,
+       "quiet_start": null,
+       "quiet_end": null,
+       "weekly_summary": true
+      },
+      {
+       "id": 2,
+       "household_id": 1,
+       "user_id": null,
+       "display_name": "Omar",
+       "role": "caregiver",
+       "relationship": "son",
+       "email": "omar@example.com",
+       "phone": "+1-555-0100",
+       "escalation_order": 1,
+       "receives_alerts": true,
+       "quiet_start": "23:00",
+       "quiet_end": "07:00",
+       "weekly_summary": true
+      },
+      {
+       "id": 3,
+       "household_id": 1,
+       "user_id": null,
+       "display_name": "Lena",
+       "role": "viewer",
+       "relationship": "neighbour",
+       "email": null,
+       "phone": "+1-555-0101",
+       "escalation_order": 2,
+       "receives_alerts": true,
+       "quiet_start": "22:00",
+       "quiet_end": "08:00",
+       "weekly_summary": true
+      }
+     ],
+     "summary": {
+      "household_id": 1,
+      "period_start": "2026-11-19T22:36:00Z",
+      "period_end": "2026-11-26T22:36:00Z",
+      "cooking_sessions": 7,
+      "attended_sessions": 7,
+      "chimes": 3,
+      "family_alerts": 2,
+      "resolved_by": {
+       "presence": 1,
+       "button": 1
+      },
+      "false_alarms": 0,
+      "device_offline_events": 0,
+      "headline": "2 times this week, StillHot asked the family to check in",
+      "body": "7 cooking sessions, 7 with someone in the kitchen when the stove got hot.\n3 reminder chimes; 2 resolved in the kitchen.\nStillHot shows cooking events, never minute-by-minute activity."
+     },
+     "consent": {
+      "id": 1,
+      "household_id": 1,
+      "parent_name": "Yusuf",
+      "method": "in_person",
+      "consented_at": "2026-11-19T11:00:00Z",
+      "notes": "Explained in person: what it senses, who gets alerts, how to unplug it."
+     }
+    }
+   }
+  },
+  "false_alarm": {
+   "alert_id": 8,
+   "households": [
+    {
+     "id": 1,
+     "name": "Dad's place",
+     "parent_label": "Dad",
+     "parent_name": "Yusuf",
+     "timezone": "America/Toronto",
+     "plan": "basic",
+     "weekly_summary_day": 0,
+     "sandbox": false,
+     "consent_recorded": true,
+     "status": "attention"
+    },
+    {
+     "id": 2,
+     "name": "Aunt Grace's apartment",
+     "parent_label": "Aunt Grace",
+     "parent_name": "Grace",
+     "timezone": "America/Toronto",
+     "plan": "alert_plan",
+     "weekly_summary_day": 0,
+     "sandbox": false,
+     "consent_recorded": true,
+     "status": "idle"
+    },
+    {
+     "id": 3,
+     "name": "Daniel's condo",
+     "parent_label": "You",
+     "parent_name": "Daniel",
+     "timezone": "America/Toronto",
+     "plan": "basic",
+     "weekly_summary_day": 0,
+     "sandbox": false,
+     "consent_recorded": false,
+     "status": "idle"
+    }
+   ],
+   "per_household": {
+    "1": {
+     "household": {
+      "id": 1,
+      "name": "Dad's place",
+      "parent_label": "Dad",
+      "parent_name": "Yusuf",
+      "timezone": "America/Toronto",
+      "plan": "basic",
+      "weekly_summary_day": 0,
+      "sandbox": false,
+      "consent_recorded": true,
+      "status": "attention"
+     },
+     "devices": [
+      {
+       "id": 1,
+       "serial": "demo-0001",
+       "household_id": 1,
+       "name": "Kitchen",
+       "connectivity": "wifi",
+       "power": "usb",
+       "firmware_version": "sim-1.0.0",
+       "simulated": true,
+       "state": "ACKNOWLEDGED",
+       "status": "attention",
+       "status_label": "Attention, acknowledged",
+       "surface_c": 110.0,
+       "ambient_c": 22.0,
+       "battery_pct": null,
+       "online": true,
+       "last_seen_at": "2026-11-26T22:36:00Z",
+       "mount_height_cm": 65,
+       "mount_angle_deg": 10
+      }
+     ],
+     "events": [
+      {
+       "id": 65,
+       "household_id": 1,
+       "device_id": null,
+       "alert_id": 8,
+       "ts": "2026-11-26T22:35:50Z",
+       "kind": "feedback",
+       "severity": "info",
+       "text": "Alert marked as a false alarm at {at}. Thank you, this helps tune StillHot.",
+       "data": {
+        "label": "false_alarm"
+       }
+      },
+      {
+       "id": 64,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 8,
+       "ts": "2026-11-26T22:35:50Z",
+       "kind": "alert_acknowledged",
+       "severity": "info",
+       "text": "Amina marked it as a false alarm at {at}.",
+       "data": {
+        "who": "Amina",
+        "ack_kind": "false_alarm"
+       }
+      },
+      {
+       "id": 63,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 8,
+       "ts": "2026-11-26T22:34:50Z",
+       "kind": "alert_family",
+       "severity": "attention",
+       "text": "At {at} StillHot let Amina know.",
+       "data": {
+        "names": "Amina",
+        "step": "primary"
+       }
+      },
+      {
+       "id": 62,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 8,
+       "ts": "2026-11-26T22:31:50Z",
+       "kind": "alert_local",
+       "severity": "attention",
+       "text": "At {at} the stove had been hot with no one around for 5 minutes. StillHot chimed in the kitchen.",
+       "data": {
+        "absent_s": 300
+       }
+      },
+      {
+       "id": 61,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-26T22:22:40Z",
+       "kind": "cooking_started",
+       "severity": "info",
+       "text": "Stove got hot at {at}. Dad was in the kitchen.",
+       "data": {
+        "attended": true
+       }
+      },
+      {
+       "id": 45,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-25T13:23:30Z",
+       "kind": "cooking_ended",
+       "severity": "resolved",
+       "text": "Stove cooled down at {at}, after about 22 minutes of cooking.",
+       "data": {
+        "duration_s": 1300
+       }
+      },
+      {
+       "id": 44,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-25T13:02:20Z",
+       "kind": "cooking_started",
+       "severity": "info",
+       "text": "Stove got hot at {at}. Dad was in the kitchen.",
+       "data": {
+        "attended": true
+       }
+      },
+      {
+       "id": 36,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-24T22:23:30Z",
+       "kind": "cooking_ended",
+       "severity": "resolved",
+       "text": "Stove cooled down at {at}, after about 20 minutes of cooking.",
+       "data": {
+        "duration_s": 1230
+       }
+      },
+      {
+       "id": 35,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 4,
+       "ts": "2026-11-24T22:18:10Z",
+       "kind": "alert_resolved",
+       "severity": "resolved",
+       "text": "Resolved at {at}: Dad pressed “I'm here”.",
+       "data": {
+        "by": "button"
+       }
+      },
+      {
+       "id": 34,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 4,
+       "ts": "2026-11-24T22:17:30Z",
+       "kind": "alert_local",
+       "severity": "attention",
+       "text": "At {at} the stove had been hot with no one around for 5 minutes. StillHot chimed in the kitchen.",
+       "data": {
+        "absent_s": 300
+       }
+      },
+      {
+       "id": 33,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-24T22:03:30Z",
+       "kind": "cooking_started",
+       "severity": "info",
+       "text": "Stove got hot at {at}. Dad was in the kitchen.",
+       "data": {
+        "attended": true
+       }
+      },
+      {
+       "id": 30,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-23T23:13:50Z",
+       "kind": "cooking_ended",
+       "severity": "resolved",
+       "text": "Stove cooled down at {at}, after about 32 minutes of cooking.",
+       "data": {
+        "duration_s": 1900
+       }
+      },
+      {
+       "id": 29,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 3,
+       "ts": "2026-11-23T23:05:10Z",
+       "kind": "alert_resolved",
+       "severity": "resolved",
+       "text": "Resolved at {at}: someone came back to the kitchen.",
+       "data": {
+        "by": "presence"
+       }
+      },
+      {
+       "id": 28,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 3,
+       "ts": "2026-11-23T23:00:50Z",
+       "kind": "alert_acknowledged",
+       "severity": "info",
+       "text": "Amina acknowledged the alert at {at}.",
+       "data": {
+        "who": "Amina",
+        "ack_kind": "acknowledge"
+       }
+      },
+      {
+       "id": 27,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 3,
+       "ts": "2026-11-23T22:56:50Z",
+       "kind": "alert_family",
+       "severity": "attention",
+       "text": "At {at} StillHot let Amina, Omar and Lena know.",
+       "data": {
+        "names": "Amina, Omar and Lena",
+        "step": "all"
+       }
+      },
+      {
+       "id": 26,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 3,
+       "ts": "2026-11-23T22:54:50Z",
+       "kind": "alert_family",
+       "severity": "attention",
+       "text": "At {at} StillHot let Amina know.",
+       "data": {
+        "names": "Amina",
+        "step": "primary"
+       }
+      },
+      {
+       "id": 25,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": 3,
+       "ts": "2026-11-23T22:51:50Z",
+       "kind": "alert_local",
+       "severity": "attention",
+       "text": "At {at} the stove had been hot with no one around for 5 minutes. StillHot chimed in the kitchen.",
+       "data": {
+        "absent_s": 300
+       }
+      },
+      {
+       "id": 24,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-23T22:42:40Z",
+       "kind": "cooking_started",
+       "severity": "info",
+       "text": "Stove got hot at {at}. Dad was in the kitchen.",
+       "data": {
+        "attended": true
+       }
+      },
+      {
+       "id": 16,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-22T17:30:30Z",
+       "kind": "cooking_ended",
+       "severity": "resolved",
+       "text": "Stove cooled down at {at}, after about 29 minutes of cooking.",
+       "data": {
+        "duration_s": 1720
+       }
+      },
+      {
+       "id": 15,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-22T17:02:20Z",
+       "kind": "cooking_started",
+       "severity": "info",
+       "text": "Stove got hot at {at}. Dad was in the kitchen.",
+       "data": {
+        "attended": true
+       }
+      },
+      {
+       "id": 14,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-21T22:53:30Z",
+       "kind": "cooking_ended",
+       "severity": "resolved",
+       "text": "Stove cooled down at {at}, after about 22 minutes of cooking.",
+       "data": {
+        "duration_s": 1300
+       }
+      },
+      {
+       "id": 13,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-21T22:32:20Z",
+       "kind": "cooking_started",
+       "severity": "info",
+       "text": "Stove got hot at {at}. Dad was in the kitchen.",
+       "data": {
+        "attended": true
+       }
+      },
+      {
+       "id": 2,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-20T13:23:30Z",
+       "kind": "cooking_ended",
+       "severity": "resolved",
+       "text": "Stove cooled down at {at}, after about 22 minutes of cooking.",
+       "data": {
+        "duration_s": 1300
+       }
+      },
+      {
+       "id": 1,
+       "household_id": 1,
+       "device_id": 1,
+       "alert_id": null,
+       "ts": "2026-11-20T13:02:20Z",
+       "kind": "cooking_started",
+       "severity": "info",
+       "text": "Stove got hot at {at}. Dad was in the kitchen.",
+       "data": {
+        "attended": true
+       }
+      }
+     ],
+     "alerts_active": [
+      {
+       "id": 8,
+       "household_id": 1,
+       "device_id": 1,
+       "status": "acknowledged",
+       "opened_at": "2026-11-26T22:31:50Z",
+       "highest_step": "primary",
+       "acknowledged_at": "2026-11-26T22:35:50Z",
+       "acknowledged_by_member_id": 1,
+       "ack_kind": "false_alarm",
+       "resolved_at": null,
+       "resolved_by": null,
+       "rearm_count": 0,
+       "headline": "Dad's stove is still hot (acknowledged)"
+      }
+     ],
+     "members": [
+      {
+       "id": 1,
+       "household_id": 1,
+       "user_id": 1,
+       "display_name": "Amina",
+       "role": "owner",
+       "relationship": "daughter",
+       "email": "amina@example.com",
+       "phone": null,
+       "escalation_order": 0,
+       "receives_alerts": true,
+       "quiet_start": null,
+       "quiet_end": null,
+       "weekly_summary": true
+      },
+      {
+       "id": 2,
+       "household_id": 1,
+       "user_id": null,
+       "display_name": "Omar",
+       "role": "caregiver",
+       "relationship": "son",
+       "email": "omar@example.com",
+       "phone": "+1-555-0100",
+       "escalation_order": 1,
+       "receives_alerts": true,
+       "quiet_start": "23:00",
+       "quiet_end": "07:00",
+       "weekly_summary": true
+      },
+      {
+       "id": 3,
+       "household_id": 1,
+       "user_id": null,
+       "display_name": "Lena",
+       "role": "viewer",
+       "relationship": "neighbour",
+       "email": null,
+       "phone": "+1-555-0101",
+       "escalation_order": 2,
+       "receives_alerts": true,
+       "quiet_start": "22:00",
+       "quiet_end": "08:00",
+       "weekly_summary": true
+      }
+     ],
+     "summary": {
+      "household_id": 1,
+      "period_start": "2026-11-19T22:36:00Z",
+      "period_end": "2026-11-26T22:36:00Z",
+      "cooking_sessions": 7,
+      "attended_sessions": 7,
+      "chimes": 3,
+      "family_alerts": 2,
+      "resolved_by": {
+       "presence": 1,
+       "button": 1
+      },
+      "false_alarms": 1,
+      "device_offline_events": 0,
+      "headline": "2 times this week, StillHot asked the family to check in",
+      "body": "7 cooking sessions, 7 with someone in the kitchen when the stove got hot.\n3 reminder chimes; 2 resolved in the kitchen.\n1 marked as a false alarm. Thank you, that feedback helps tune StillHot.\nStillHot shows cooking events, never minute-by-minute activity."
+     },
+     "consent": {
+      "id": 1,
+      "household_id": 1,
+      "parent_name": "Yusuf",
+      "method": "in_person",
+      "consented_at": "2026-11-19T11:00:00Z",
+      "notes": "Explained in person: what it senses, who gets alerts, how to unplug it."
+     }
+    }
+   }
+  }
+ },
+ "test_alert_expected": {
+  "1": {
+   "queued": 5,
+   "recipients": [
+    1,
+    2,
+    3
+   ],
+   "recipient_names": [
+    "Amina",
+    "Omar",
+    "Lena"
+   ]
+  },
+  "2": {
+   "queued": 4,
+   "recipients": [
+    4,
+    5
+   ],
+   "recipient_names": [
+    "Amina",
+    "Ruth"
+   ]
+  },
+  "3": {
+   "queued": 4,
+   "recipients": [
+    6,
+    7
+   ],
+   "recipient_names": [
+    "Daniel",
+    "Amina"
+   ]
+  }
+ }
+}

@@ -162,7 +162,7 @@ export function ScreenMock({ id, parent }: { id: ScreenId; parent: string }) {
     case 'missed':
       return (
         <Panel title="Timeline · report a problem">
-          <p className="text-[0.95rem]">Stove got hot at 6:02 pm. {parent} was in the kitchen.</p>
+          <p className="text-[0.95rem]">Stove got hot at 6:02 pm. {parent === 'You' ? 'You were' : `${parent} was`} in the kitchen.</p>
           <p className="mt-2 rounded-md border-2 border-dashed border-border-strong p-2 text-[0.95rem]">Report a problem: “The stove was left on and StillHot didn’t notice.” Labelled as a missed alert.</p>
           <p className="mt-2 text-[0.85rem] text-muted">Re-check the aim: Setup → Mount it.</p>
         </Panel>

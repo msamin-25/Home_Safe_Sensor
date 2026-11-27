@@ -187,3 +187,4 @@ erDiagram
 | [0007](adr/0007-committed-cad-exports.md) | Generated STL files are copied into the frontend so a fresh clone works without CadQuery |
 | [0008](adr/0008-quiet-hours-policy.md) | Quiet hours defer non-urgent messages and skip the primary step, never the all-recipients step |
 | [0009](adr/0009-wording-and-liability.md) | Wording rules: reminder not safety device; banned words; always a next action |
+| [0010](adr/0010-static-online-demo.md) | The static online demo (e.g. Vercel) replays a recording of the real backend in the browser; no API requests leave the browser |

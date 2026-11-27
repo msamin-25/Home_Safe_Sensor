@@ -6,7 +6,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link, Route, Routes, useParams, useSearchParams } from 'react-router';
 import { Button, Callout, Card, CardHeader, ErrorState, Icon, OfflineState, SimulatedBadge, Skeleton, StatusPill, Tabs } from '@/components/ui';
-import { backendAvailable, useAuth, type HouseholdOut } from '@/lib/api';
+import { backendAvailable, DEMO_MODE, useAuth, type HouseholdOut } from '@/lib/api';
 import { possessive } from '@/lib/format';
 import { AlertBanner } from './AlertBanner';
 import { ConsentPanel } from './Consent';
@@ -37,7 +37,16 @@ function HouseholdList() {
         {q.data?.map((h) => <HouseholdCard key={h.id} h={h} />)}
       </div>
       <Callout tone="simulated" className="mt-6" title="These homes run on simulated devices">
-        Run <code className="font-mono">make sim</code> to start looping stories in all three, so you can watch the dashboard react.
+        {DEMO_MODE ? (
+          <>
+            A recorded week from each kitchen. Dad&rsquo;s place has a live alert you can reply to, and the{' '}
+            <Link to="/simulator?scenario=04-walked-away-and-left">Kitchen Simulator</Link> plays the stories step by step.
+          </>
+        ) : (
+          <>
+            Run <code className="font-mono">make sim</code> to start looping stories in all three, so you can watch the dashboard react.
+          </>
+        )}
       </Callout>
     </div>
   );
@@ -184,10 +193,34 @@ function HouseholdView() {
   );
 }
 
+/** Shown on the static web build, where the family app runs on a recording in the browser. */
+function DemoNote() {
+  return (
+    <div className="container-page pt-6">
+      <Callout tone="simulated" title="Online demo">
+        Fictional households, recorded from the StillHot backend and replayed in your browser. Nothing you do here is sent anywhere, and reloading
+        the page starts the demo over.
+      </Callout>
+    </div>
+  );
+}
+
 export default function DashboardPage() {
   const token = useAuth((s) => s.token);
-  const health = useQuery({ queryKey: ['health'], queryFn: () => backendAvailable(2000), staleTime: 15_000 });
+  const health = useQuery({ queryKey: ['health'], queryFn: () => backendAvailable(2000), staleTime: 15_000, enabled: !DEMO_MODE });
 
+  if (DEMO_MODE) {
+    if (!token) return <Login />;
+    return (
+      <>
+        <DemoNote />
+        <Routes>
+          <Route index element={<HouseholdList />} />
+          <Route path="households/:id" element={<HouseholdView />} />
+        </Routes>
+      </>
+    );
+  }
   if (health.isLoading) return <div className="container-page py-10"><Skeleton className="h-64" label="Checking the connection" /></div>;
   if (!health.data) {
     return (

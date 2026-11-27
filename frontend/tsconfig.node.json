@@ -13,5 +13,5 @@
     "strict": true,
     "types": ["node"]
   },
-  "include": ["vite.config.ts", "playwright.config.ts", "tests/e2e", "scripts"]
+  "include": ["vite.config.ts", "playwright.config.ts", "playwright.demo.config.ts", "tests/e2e", "tests/e2e-demo", "scripts"]
 }

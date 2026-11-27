@@ -143,7 +143,8 @@ def timeline_text(kind: str, parent: str, ts: datetime, tz: str, **kw: object) -
     p = possessive(parent)
     if kind == "cooking_started":
         if kw.get("attended", True):
-            return f"Stove got hot at {at}. {parent} was in the kitchen."
+            verb = "were" if parent.strip().lower() == "you" else "was"  # self-buyers: "You were"
+            return f"Stove got hot at {at}. {parent} {verb} in the kitchen."
         return f"Stove got hot at {at}."
     if kind == "cooking_ended":
         dur = kw.get("duration_s")

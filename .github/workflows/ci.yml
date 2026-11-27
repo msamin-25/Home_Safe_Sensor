@@ -43,6 +43,8 @@ jobs:
         run: pytest -q --cov=app/services --cov-report=term-missing --cov-fail-under=85
       - name: Lint shared, firmware, scripts, CAD
         run: ruff check shared firmware scripts hardware/enclosure --select E,F,W --ignore E501
+      - name: Online-demo recording is up to date (re-recorded from this backend)
+        run: python scripts/export_demo_data.py --check
 
   vectors-parity:
     timeout-minutes: 10
@@ -102,6 +104,14 @@ jobs:
       - run: npm --prefix frontend run e2e:install -- --with-deps
       - run: npm --prefix frontend run e2e
         env: { CI: "true" }
+      - name: Online demo (static build, no backend, as deployed to Vercel)
+        run: npm --prefix frontend run e2e:demo
+        env: { CI: "true" }
       - uses: actions/upload-artifact@v4
         if: failure()
-        with: { name: playwright-report, path: frontend/playwright-report, retention-days: 3 }
+        with:
+          name: playwright-report
+          path: |
+            frontend/playwright-report
+            frontend/playwright-report-demo
+          retention-days: 3

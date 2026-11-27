@@ -1,0 +1,12 @@
+# Vercel builds only the static web app: frontend/ plus the shared/ vectors it imports.
+# Paths start with "/" so they match only at the repository root (not frontend/scripts/, for example).
+/backend/
+/firmware/
+/hardware/
+/docs/
+/infra/
+/scripts/
+/.github/
+/.venv/
+/.data/
+node_modules/

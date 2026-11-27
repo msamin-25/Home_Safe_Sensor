@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Button, Callout, Card, TextField } from '@/components/ui';
-import { api, unwrap, useAuth, ApiError } from '@/lib/api';
+import { api, unwrap, useAuth, ApiError, DEMO_MODE } from '@/lib/api';
 
 /** Demo sign-in. The credentials are fictional and seeded in local dev only. */
 export function Login() {
@@ -34,6 +34,7 @@ export function Login() {
         </p>
         <Callout tone="simulated" className="mt-5" title="Demo account">
           You&rsquo;ll sign in as <strong>Amina</strong>, a fictional caregiver. Her three households run on simulated devices.
+          {DEMO_MODE ? ' This online demo runs entirely in your browser: nothing you type is sent anywhere.' : null}
         </Callout>
       </div>
       <Card>

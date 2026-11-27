@@ -9,7 +9,7 @@ import QRCode from 'qrcode';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Badge, Button, Callout, Card, Icon, PhoneFrame, SelectField, SimulatedBadge, TextField, cn } from '@/components/ui';
-import { API_URL, backendAvailable, useAuth } from '@/lib/api';
+import { API_URL, backendAvailable, DEMO_MODE, useAuth } from '@/lib/api';
 import { evaluateMount } from './mounting';
 import { MountingGuide } from './MountingGuide';
 
@@ -274,8 +274,10 @@ export default function SetupPage() {
         </Callout>
       ) : null}
       {mode === 'preview' ? (
-        <Callout tone="offline" className="mt-4" title="The backend isn't running">
-          You can walk through every step, but nothing is saved and no messages are sent.
+        <Callout tone="offline" className="mt-4" title={DEMO_MODE ? 'Online demo: nothing is saved' : "The backend isn't running"}>
+          {DEMO_MODE
+            ? 'You can walk through every step. This online demo has no backend, so nothing is saved and no messages are sent.'
+            : 'You can walk through every step, but nothing is saved and no messages are sent.'}
         </Callout>
       ) : null}
 

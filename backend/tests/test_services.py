@@ -655,6 +655,9 @@ def test_text_helpers() -> None:
     assert text.timeline_text("cooking_started", "Dad", utcnow(), "UTC", attended=False).endswith(
         "got hot at " + text.clock(utcnow(), "UTC") + "."
     )
+    # Self-buyers read their own timeline: "You were", never "You was".
+    assert text.timeline_text("cooking_started", "Dad", utcnow(), "UTC").endswith("Dad was in the kitchen.")
+    assert text.timeline_text("cooking_started", "You", utcnow(), "UTC").endswith("You were in the kitchen.")
 
 
 # ------------------------------------------------------------- summary & retention

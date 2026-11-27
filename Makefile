@@ -3,6 +3,8 @@
 #   make sim        three looping simulated households (needs `make dev` running)
 #   make test       all tests: detection vectors (3 implementations), backend, firmware, frontend
 #   make e2e        Playwright end-to-end + axe accessibility checks
+#   make e2e-demo   the static online demo (production build, no backend), as deployed to Vercel
+#   make demo-data  re-record the online demo from the real backend
 #   make lint       ruff, mypy --strict, eslint, tsc --noEmit
 #   make enclosure  CadQuery → STL/STEP (+ copies STLs into the web explorer)
 #   make install    Python venv + frontend dependencies
@@ -13,7 +15,7 @@ PY := $(VENV)/bin/python
 PIP := $(VENV)/bin/pip
 NPM := npm --prefix frontend
 
-.PHONY: vapid help dev install install-py install-js backend frontend sim test test-detection test-backend \
+.PHONY: vapid demo-data e2e-demo help dev install install-py install-js backend frontend sim test test-detection test-backend \
         test-firmware test-frontend e2e lint vectors firmware-sync enclosure wiring bom openapi api-types storybook
 
 help:
@@ -73,6 +75,13 @@ test-frontend:
 e2e:
 	$(NPM) run e2e:install
 	$(NPM) run e2e
+
+e2e-demo:
+	$(NPM) run e2e:install
+	$(NPM) run e2e:demo
+
+demo-data:
+	$(PY) scripts/export_demo_data.py
 
 lint:
 	cd backend && ../$(VENV)/bin/ruff check app tests && ../$(VENV)/bin/ruff format --check app tests && ../$(VENV)/bin/mypy app

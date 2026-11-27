@@ -7,7 +7,16 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { components, paths } from './api-types';
 
-export const API_URL: string = (import.meta.env.VITE_API_URL as string | undefined) ?? 'http://localhost:8000';
+const RAW_API_URL = import.meta.env.VITE_API_URL as string | undefined;
+
+/**
+ * Online demo (static hosting such as Vercel, where there is no backend): a production build
+ * without VITE_API_URL, or VITE_API_URL=demo. The family app is then answered by an in-browser
+ * recording of the real backend (src/features/demo), and no API requests leave the browser.
+ */
+export const DEMO_MODE: boolean = RAW_API_URL === 'demo' || (!RAW_API_URL && import.meta.env.PROD);
+
+export const API_URL: string = DEMO_MODE ? 'https://demo.stillhot.invalid' : (RAW_API_URL ?? 'http://localhost:8000');
 
 export type Schemas = components['schemas'];
 export type HouseholdOut = Schemas['HouseholdOut'];
@@ -36,7 +45,10 @@ const authMiddleware: Middleware = {
   },
 };
 
-export const api = createClient<paths>({ baseUrl: API_URL });
+/** In the online demo, requests are answered in the browser (the demo module loads on first use). */
+const demoFetch = async (request: Request): Promise<Response> => (await import('@/features/demo/server')).demoFetch(request);
+
+export const api = createClient<paths>({ baseUrl: API_URL, ...(DEMO_MODE ? { fetch: demoFetch } : {}) });
 api.use(authMiddleware);
 
 export class ApiError extends Error {
@@ -61,8 +73,9 @@ export function unwrap<T>(res: { data?: T; error?: unknown; response: Response }
 
 let healthCache: { at: number; ok: boolean } | null = null;
 
-/** Is the backend reachable? Cached for 10 s; never throws. */
+/** Is a real backend reachable? Cached for 10 s; never throws. Always false in the online demo. */
 export async function backendAvailable(timeoutMs = 1500): Promise<boolean> {
+  if (DEMO_MODE) return false;
   if (healthCache && Date.now() - healthCache.at < 10_000) return healthCache.ok;
   try {
     const ctrl = new AbortController();

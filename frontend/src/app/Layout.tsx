@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { Icon, cn, type IconName } from '@/components/ui';
+import { API_URL, DEMO_MODE } from '@/lib/api';
 import { FONT_SCALES, usePrefs } from '@/lib/prefs';
 
 const NAV: Array<{ to: string; label: string; icon: IconName }> = [
@@ -53,6 +54,9 @@ function Prefs() {
     </div>
   );
 }
+
+const REPO_URL = 'https://github.com/msamin-25/Home_Safe_Sensor';
+const REPO_API_DOCS = `${REPO_URL}/blob/main/docs/api/README.md`;
 
 export function Layout() {
   const [open, setOpen] = useState(false);
@@ -128,7 +132,8 @@ export function Layout() {
           </p>
           <p className="flex flex-wrap gap-4">
             <Link to="/privacy">Privacy, in plain language</Link>
-            <a href="http://localhost:8000/docs">API reference</a>
+            <a href={DEMO_MODE ? REPO_API_DOCS : `${API_URL}/docs`}>API reference</a>
+            {DEMO_MODE ? <a href={REPO_URL}>Source code</a> : null}
           </p>
         </div>
       </footer>

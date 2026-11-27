@@ -27,6 +27,8 @@ frontend/dist/
 frontend/storybook-static/
 frontend/test-results/
 frontend/playwright-report/
+frontend/test-results-demo/
+frontend/playwright-report-demo/
 
 # Generated CAD (built by `make enclosure`; web copies live in frontend/public/models)
 hardware/enclosure/out/
