@@ -129,3 +129,9 @@ Other targets: `make enclosure` (regenerate STL/STEP), `make vectors`, `make fir
 See `shared/detection/README.md` (pets that linger, the single-pixel field of view, oven not monitored, cooling
 then plateau, stuck PIR). `docker-compose.yml` was written for the stack but couldn't be run on the machine this was
 built on (no Docker). Local mode was used and tested instead. To reset the local database, delete `.data/stillhot.db`.
+
+## License
+
+[MIT](LICENSE). This covers the code and the hardware files in this repository (BOM, wiring, schematic and
+enclosure). The license's "as is" terms also apply to the hardware design: StillHot is a reminder, not a certified
+safety device.
