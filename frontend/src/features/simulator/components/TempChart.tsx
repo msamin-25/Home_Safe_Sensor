@@ -30,8 +30,8 @@ export function TempChart({ history, height = 220, compact }: TempChartProps) {
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={data} margin={{ top: 8, right: 12, bottom: 0, left: -12 }}>
             <CartesianGrid stroke="var(--chart-grid)" vertical={false} />
-            <XAxis dataKey="minute" type="number" domain={['dataMin', 'dataMax']} tickFormatter={(m: number) => `${Math.floor(m)}m`} stroke="var(--text-muted)" fontSize={12} />
-            <YAxis domain={[0, (max: number) => Math.max(80, Math.ceil(max / 20) * 20)]} stroke="var(--text-muted)" fontSize={12} unit="°" />
+            <XAxis dataKey="minute" type="number" domain={['dataMin', 'dataMax']} allowDecimals={false} tickFormatter={(m: number) => `${Math.round(m)}m`} stroke="var(--text-muted)" fontSize={12} tickLine={false} />
+            <YAxis domain={[0, (max: number) => Math.max(80, Math.ceil(max / 20) * 20)]} stroke="var(--text-muted)" fontSize={12} unit="°" tickLine={false} axisLine={false} />
             {!compact && (
               <Tooltip
                 formatter={(v: number | string, name: string) => [typeof v === 'number' ? `${v.toFixed(1)} °C` : v, name]}
@@ -51,7 +51,7 @@ export function TempChart({ history, height = 220, compact }: TempChartProps) {
           <ComposedChart data={data} margin={{ top: 2, right: 12, bottom: 0, left: -12 }}>
             <XAxis dataKey="minute" type="number" domain={['dataMin', 'dataMax']} hide />
             <YAxis domain={[0, 1]} hide />
-            <Area type="stepAfter" dataKey="presence" stroke="var(--chart-presence)" fill="var(--chart-presence)" fillOpacity={0.35} isAnimationActive={false} />
+            <Area type="stepAfter" dataKey="presence" stroke="var(--chart-presence)" fill="var(--chart-presence)" fillOpacity={0.28} isAnimationActive={false} />
           </ComposedChart>
         </ResponsiveContainer>
       </div>

@@ -17,13 +17,13 @@ export function AlertBanner({ alert, household }: { alert: AlertOut; household: 
   return (
     <section
       aria-labelledby={`alert-${alert.id}`}
-      className={acknowledged ? 'rounded-lg border-2 border-primary/40 bg-primary-soft p-5' : 'rounded-lg border-2 border-heat-3/50 bg-heat-3-soft p-5'}
+      className={acknowledged ? 'page-enter rounded-lg border-2 border-primary/40 bg-primary-soft p-5 transition-colors duration-[var(--motion)]' : 'rounded-lg border-2 border-heat-3/50 bg-heat-3-soft p-5 shadow-2'}
       data-testid="alert-banner"
       data-status={alert.status}
     >
-      <div className="flex items-start gap-3">
-        <span className={acknowledged ? 'text-primary' : 'text-heat-3'}>
-          <Icon name={acknowledged ? 'check' : 'attention'} size={28} />
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
+        <span className={acknowledged ? 'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface text-primary' : 'breathe inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface text-heat-3'}>
+          <Icon name={acknowledged ? 'check' : 'attention'} size={26} />
         </span>
         <div className="min-w-0 flex-1">
           <h2 id={`alert-${alert.id}`} className="text-[1.3rem]">

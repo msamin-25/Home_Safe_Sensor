@@ -4,9 +4,10 @@
  * fictional family phone. Works fully offline (TS detector); with the backend
  * running it switches to the real backend simulator over WebSocket.
  */
+import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router';
-import { Badge, Button, Callout, Card, Icon, LiveRegion, SimulatedBadge } from '@/components/ui';
+import { Badge, Button, Callout, Card, Icon, LiveRegion, SimulatedBadge, cn } from '@/components/ui';
 import { storyStartMinutes } from '@/detection/vectors';
 import { backendAvailable, DEMO_MODE } from '@/lib/api';
 import { mmss } from '@/lib/format';
@@ -33,6 +34,75 @@ function useAnimationLoop() {
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
   }, [running]);
+}
+
+/** Space plays/pauses, → steps while paused. Only when focus isn't in a control, so forms and sliders keep their keys. */
+function useShortcuts() {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const el = e.target as HTMLElement | null;
+      if (el && el !== document.body && el.id !== 'main' && el.closest('input, select, textarea, button, a, [role="slider"], [role="button"], [role="tab"], [role="switch"], [contenteditable="true"]')) return;
+      const sim = useSim.getState();
+      if (e.key === ' ') {
+        e.preventDefault();
+        sim.setRunning(!sim.running);
+      } else if (e.key === 'ArrowRight' && !sim.running) {
+        e.preventDefault();
+        sim.step();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+}
+
+const LADDER: Array<{ label: string; color: string }> = [
+  { label: 'Calm', color: 'bg-ok' },
+  { label: 'Warm', color: 'bg-heat-1' },
+  { label: 'No one seen', color: 'bg-heat-2' },
+  { label: 'Chime', color: 'bg-heat-3' },
+  { label: 'Family', color: 'bg-heat-4' },
+];
+
+/** How far along the escalation StillHot is: shape (filled segments) + label + colour. */
+function EscalationMeter({ heat }: { heat: number }) {
+  return (
+    <div className="w-full">
+      <p className="sr-only">
+        Escalation: step {heat + 1} of {LADDER.length}, {LADDER[heat].label}.
+      </p>
+      <ol className="grid grid-cols-5 gap-1.5" aria-hidden>
+        {LADDER.map((l, k) => (
+          <li key={l.label} className="min-w-0">
+            <span className="block h-2 overflow-hidden rounded-full bg-surface-3">
+              <span
+                className={cn('block h-full rounded-full transition-transform duration-[var(--motion-slow)] ease-[var(--ease)]', l.color)}
+                style={{ transform: `scaleX(${k <= heat ? 1 : 0})`, transformOrigin: 'left' }}
+              />
+            </span>
+            <span className={cn('mt-1 block truncate text-[0.75rem] leading-tight', k === heat ? 'font-bold text-text' : 'text-muted')}>{l.label}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function StoryProgress() {
+  const story = useSim((s) => s.story);
+  const idx = useSim((s) => s.storyIndex);
+  if (!story) return null;
+  const total = story.samples.length;
+  const pct = Math.min(100, Math.round((idx / Math.max(1, total)) * 100));
+  return (
+    <div className="mt-3 flex items-center gap-3">
+      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface/70" role="progressbar" aria-label="Story progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
+        <div className="h-full rounded-full bg-primary transition-[width] duration-[var(--motion)]" style={{ width: `${pct}%` }} />
+      </div>
+      <span className="text-[0.85rem] font-bold tabular text-muted">{pct}%</span>
+    </div>
+  );
 }
 
 function EngineBadge() {
@@ -74,17 +144,22 @@ function StatusCard() {
   const next = last?.next_step;
   return (
     <div className="flex flex-wrap items-center gap-3" data-testid="sim-state" data-state={state}>
-      <Badge tone={info.tone} icon={info.icon} className="px-4 py-1.5 text-[1rem]">
-        {info.label}
-      </Badge>
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.span key={state} initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.18 }} className="inline-flex">
+          <Badge tone={info.tone} icon={info.icon} className="px-4 py-1.5 text-[1rem]">
+            {info.label}
+          </Badge>
+        </motion.span>
+      </AnimatePresence>
       {chime ? (
         <Badge tone="heat-3" icon="chime">
           Chiming in the kitchen
         </Badge>
       ) : null}
       <p className="w-full text-muted">{info.description}</p>
+      <EscalationMeter heat={info.heat} />
       {next ? (
-        <p className="flex items-center gap-2 font-bold">
+        <p className="flex w-full flex-wrap items-center gap-x-2 gap-y-0.5 rounded-md bg-surface-2 px-3 py-2 font-bold">
           <Icon name="clock" size={18} />
           {NEXT_STEP_LABEL[next.type] ?? next.type} in <span className="tabular">{mmss(next.in_s)}</span>
           <span className="font-normal text-muted">(if nothing changes)</span>
@@ -96,6 +171,7 @@ function StatusCard() {
 
 export default function SimulatorPage() {
   useAnimationLoop();
+  useShortcuts();
   const [params] = useSearchParams();
   const tried = useRef(false);
   const s = useSim();
@@ -132,8 +208,13 @@ export default function SimulatorPage() {
 
       {s.mode === 'story' && s.story ? (
         <Callout tone="simulated" className="mb-5" title={`Story: ${s.story.title}`}>
-          <p data-testid="story-beat">{s.beat?.text ?? s.story.summary}</p>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.p key={s.beat?.text ?? 'summary'} data-testid="story-beat" initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -8 }} transition={{ duration: 0.2 }}>
+              {s.beat?.text ?? s.story.summary}
+            </motion.p>
+          </AnimatePresence>
           {s.storyDone ? <p className="mt-1 font-bold">Story finished. Press Replay, or choose Free play to try it yourself.</p> : null}
+          <StoryProgress />
         </Callout>
       ) : null}
 
@@ -182,7 +263,7 @@ export default function SimulatorPage() {
           </Card>
         </section>
 
-        <section aria-labelledby="phone-h" className="flex flex-col gap-3">
+        <section aria-labelledby="phone-h" className="flex flex-col gap-3 xl:sticky xl:top-24 xl:self-start">
           <h2 id="phone-h" className="text-[1.2rem]">
             Family phone
           </h2>

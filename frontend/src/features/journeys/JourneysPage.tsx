@@ -53,14 +53,25 @@ function PersonaPicker({ current }: { current: Persona['id'] }) {
               to={`/journeys/${p.id}`}
               aria-current={p.id === current ? 'page' : undefined}
               className={cn(
-                'flex h-full flex-col gap-1 rounded-lg border-2 p-4 text-text no-underline transition-colors',
-                p.id === current ? 'border-primary bg-primary-soft' : 'border-border bg-surface hover:border-primary/60',
+                'card-hover flex h-full items-start gap-3 rounded-lg border-2 p-4 text-text no-underline',
+                p.id === current ? 'border-primary bg-primary-soft shadow-1' : 'border-border bg-surface',
               )}
             >
-              <span className="text-[1.15rem] font-bold">
-                {p.name}, {p.age}
+              <span
+                className={cn(
+                  'inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-[1.15rem] font-bold',
+                  p.id === current ? 'bg-primary text-on-primary' : 'bg-surface-2 text-primary',
+                )}
+                aria-hidden
+              >
+                {p.name[0]}
               </span>
-              <span className="text-[0.95rem] text-muted">{p.role}</span>
+              <span className="flex min-w-0 flex-col gap-0.5">
+                <span className="text-[1.15rem] font-bold">
+                  {p.name}, {p.age}
+                </span>
+                <span className="text-[0.95rem] text-muted">{p.role}</span>
+              </span>
             </NavLink>
           </li>
         ))}
@@ -94,6 +105,7 @@ export default function JourneysPage() {
   }, [steps]);
 
   const activeStep = steps.find((s) => s.id === active) ?? steps[0];
+  const activeIdx = Math.max(0, steps.findIndex((s) => s.id === active));
 
   return (
     <div className="container-page py-8">
@@ -143,14 +155,28 @@ export default function JourneysPage() {
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)]">
         <ol className="grid grid-cols-1 gap-6" aria-label={`${persona.name}'s journey`}>
           {steps.map((s, i) => (
-            <li key={s.id}>
+            <li key={s.id} className="relative pl-12 sm:pl-14">
+              {i < steps.length - 1 ? (
+                <span className="absolute -bottom-6 left-[19px] top-12 w-0.5 overflow-hidden rounded-full bg-border sm:left-[23px]" aria-hidden>
+                  <span className={cn('block w-full bg-primary transition-[height] duration-[var(--motion-slow)]', i < activeIdx ? 'h-full' : 'h-0')} />
+                </span>
+              ) : null}
+              <span
+                className={cn(
+                  'absolute left-0 top-5 inline-flex h-10 w-10 items-center justify-center rounded-full border-2 font-bold tabular transition-[background-color,border-color,color,box-shadow] duration-[var(--motion)] sm:h-12 sm:w-12',
+                  i < activeIdx ? 'border-primary bg-primary text-on-primary' : i === activeIdx ? 'border-primary bg-surface text-primary shadow-[var(--glow-primary)]' : 'border-border-strong bg-surface text-muted',
+                )}
+                aria-hidden
+              >
+                {i < activeIdx ? <Icon name="check" size={20} strokeWidth={3} /> : i + 1}
+              </span>
               <article
                 ref={(el) => {
                   refs.current[s.id] = el;
                 }}
                 data-step={s.id}
                 aria-labelledby={`${s.id}-h`}
-                className={cn('rounded-lg border-2 bg-surface p-5 transition-colors duration-[var(--motion)]', s.id === active ? 'border-primary shadow-2' : 'border-border')}
+                className={cn('rounded-lg border-2 bg-surface p-5 transition-[border-color,box-shadow] duration-[var(--motion)]', s.id === active ? 'border-primary shadow-2' : 'border-border')}
               >
                 <p className="text-[0.85rem] font-bold uppercase tracking-wide text-primary">
                   {i + 1}. {s.phase}
@@ -166,12 +192,12 @@ export default function JourneysPage() {
                       ['Sees', s.sees, 'eye'],
                     ] as const
                   ).map(([k, v, icon]) => (
-                    <div key={k} className="grid grid-cols-[6.5rem_1fr] gap-2">
+                    <div key={k} className="grid grid-cols-1 gap-0.5 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-2">
                       <dt className="flex items-center gap-1.5 font-bold text-muted">
                         <Icon name={icon} size={18} />
                         {k}
                       </dt>
-                      <dd>{v}</dd>
+                      <dd className="min-w-0 break-words">{v}</dd>
                     </div>
                   ))}
                 </dl>
@@ -184,10 +210,20 @@ export default function JourneysPage() {
         </ol>
         <aside className="hidden lg:block" aria-label="What they see and what StillHot is doing">
           <div className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto pb-4">
-            <p className="mb-3 text-[0.9rem] font-bold text-muted" aria-live="polite">
-              Step: {activeStep.title}
-            </p>
-            <StepVisual step={activeStep} persona={persona} />
+            <div className="mb-4 rounded-lg border border-border bg-surface p-3 shadow-1">
+              <p className="flex items-baseline justify-between gap-3 text-[0.9rem] font-bold" aria-live="polite">
+                <span className="min-w-0 truncate">{activeStep.title}</span>
+                <span className="shrink-0 tabular text-muted">
+                  Step {activeIdx + 1} of {steps.length}
+                </span>
+              </p>
+              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-3" aria-hidden>
+                <div className="h-full rounded-full bg-primary transition-[width] duration-[var(--motion-slow)]" style={{ width: `${((activeIdx + 1) / steps.length) * 100}%` }} />
+              </div>
+            </div>
+            <div key={activeStep.id} className="page-enter">
+              <StepVisual step={activeStep} persona={persona} />
+            </div>
           </div>
         </aside>
       </div>

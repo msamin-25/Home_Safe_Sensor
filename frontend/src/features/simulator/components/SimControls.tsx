@@ -1,4 +1,4 @@
-import { Button, SelectField, Slider, Switch } from '@/components/ui';
+import { Button, Icon, SelectField, Slider, Switch } from '@/components/ui';
 import { VECTOR_INDEX } from '@/detection/vectors';
 import { mmss } from '@/lib/format';
 import { useSim } from '../engine/store';
@@ -24,9 +24,9 @@ export function SimControls() {
         <Button variant="ghost" icon="reset" onClick={reset}>
           Reset
         </Button>
-        <span className="ml-1 rounded-md bg-surface-2 px-3 py-2 font-bold tabular">
+        <span className="ml-1 inline-flex min-h-12 items-center gap-1.5 rounded-md border border-border bg-surface-2 px-3 font-bold tabular">
+          <Icon name="clock" size={18} className="text-muted" />
           <span className="sr-only">Simulated time </span>
-          <span aria-hidden>⏱ </span>
           {mmss(simT)}
         </span>
       </div>
@@ -42,6 +42,9 @@ export function SimControls() {
         </optgroup>
       </SelectField>
       <Switch label="What the sensor sees" checked={sensorView} onCheckedChange={setSensorView} className="lg:min-w-[15rem]" />
+      <p className="hidden text-[0.85rem] text-muted lg:col-span-4 lg:block">
+        Shortcuts: <kbd>Space</kbd> play or pause · <kbd>→</kbd> step 10 seconds (while paused)
+      </p>
     </div>
   );
 }

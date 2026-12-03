@@ -38,31 +38,50 @@ async function call<T>(path: string, token: string | null, init: RequestInit = {
 }
 
 function Stepper({ step }: { step: number }) {
+  const pct = (Math.min(step, STEPS.length - 1) / (STEPS.length - 1)) * 100;
   return (
-    <ol className="flex flex-wrap gap-2" aria-label="Setup steps">
-      {STEPS.map((s, i) => (
-        <li
-          key={s}
-          aria-current={i === step ? 'step' : undefined}
-          className={cn(
-            'flex min-h-11 items-center gap-2 rounded-full border-2 px-3 text-[0.9rem] font-bold',
-            i < step ? 'border-ok/40 bg-ok-soft text-ok' : i === step ? 'border-primary bg-primary-soft text-primary' : 'border-border text-muted',
-          )}
-        >
-          <span aria-hidden className="tabular">{i < step ? '✓' : i + 1}</span>
-          {s}
-          {i < step ? <span className="sr-only"> (done)</span> : null}
-        </li>
-      ))}
-    </ol>
+    <div className="relative">
+      <div className="absolute left-[10%] right-[10%] top-5 h-1 -translate-y-1/2 overflow-hidden rounded-full bg-surface-3" aria-hidden>
+        <div className="h-full rounded-full bg-primary transition-[width] duration-[var(--motion-slow)] ease-[var(--ease)]" style={{ width: `${pct}%` }} />
+      </div>
+      <ol className="relative grid grid-cols-5 gap-1" aria-label="Setup steps">
+        {STEPS.map((s, i) => {
+          const done = i < step;
+          const now = i === step;
+          return (
+            <li key={s} aria-current={now ? 'step' : undefined} className="flex flex-col items-center gap-1.5 text-center">
+              <span
+                className={cn(
+                  'inline-flex h-10 w-10 items-center justify-center rounded-full border-2 font-bold tabular transition-[background-color,border-color,color,box-shadow] duration-[var(--motion)]',
+                  done ? 'border-primary bg-primary text-on-primary' : now ? 'border-primary bg-surface text-primary shadow-[var(--glow-primary)]' : 'border-border-strong bg-surface text-muted',
+                )}
+                aria-hidden
+              >
+                {done ? <Icon name="check" size={20} strokeWidth={3} /> : i + 1}
+              </span>
+              <span className={cn('text-[0.78rem] font-bold leading-tight sm:text-[0.9rem]', now ? 'text-primary' : done ? 'text-text' : 'text-muted')}>
+                {s}
+                {done ? <span className="sr-only"> (done)</span> : null}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
+}
+
+/** Uppercase, letters/digits only, dash after the first four: "abcd2345" → "ABCD-2345". */
+function formatCode(raw: string): string {
+  const c = raw.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+  return c.length > 4 ? `${c.slice(0, 4)}-${c.slice(4)}` : c;
 }
 
 function StepShell({ title, intro, children, onBack, next }: { title: string; intro: ReactNode; children: ReactNode; onBack?: () => void; next: ReactNode }) {
   const ref = useRef<HTMLHeadingElement>(null);
   useEffect(() => ref.current?.focus(), [title]);
   return (
-    <Card className="mt-5">
+    <Card key={title} className="page-enter mt-6">
       <h2 ref={ref} tabIndex={-1} className="text-[1.5rem] focus:outline-none">
         {title}
       </h2>
@@ -281,7 +300,7 @@ export default function SetupPage() {
         </Callout>
       ) : null}
 
-      <div className="mt-6">
+      <div className="mt-7">
         <Stepper step={done ? STEPS.length : step} />
       </div>
       {error ? (
@@ -291,17 +310,20 @@ export default function SetupPage() {
       ) : null}
 
       {done ? (
-        <Card className="mt-5">
-          <h2 className="text-[1.5rem]">All set 🎉</h2>
-          <p className="mt-2 text-[1.1rem]">
+        <Card className="page-enter mt-6 text-center sm:p-10">
+          <span className="mx-auto inline-flex h-20 w-20 items-center justify-center rounded-full bg-ok-soft text-ok shadow-[0_0_0_10px_var(--ok-soft)]" aria-hidden>
+            <Icon name="check" size={40} strokeWidth={3} />
+          </span>
+          <h2 className="mt-6 text-[1.7rem]">All set</h2>
+          <p className="mx-auto mt-2 max-w-xl text-[1.1rem]">
             &ldquo;{name}&rdquo; is watching the stove. Set up in {Math.floor(elapsed / 60)} min {elapsed % 60} s{elapsed < 300 ? ', under the 5-minute target.' : '.'}
           </p>
-          <ul className="mt-4 grid grid-cols-1 gap-2">
+          <ul className="mx-auto mt-6 grid max-w-xl grid-cols-1 gap-2.5 rounded-lg bg-surface-2 p-4 text-left">
             <li className="flex gap-2.5"><Icon name="heart" className="mt-0.5 shrink-0 text-primary" /> Talk with your parent about StillHot and record their agreement in the family app.</li>
             <li className="flex gap-2.5"><Icon name="hand" className="mt-0.5 shrink-0 text-primary" /> Show them the big button: pressing it means &ldquo;I&rsquo;m here&rdquo;.</li>
             <li className="flex gap-2.5"><Icon name="info" className="mt-0.5 shrink-0 text-primary" /> StillHot is a reminder, not a safety device. It doesn&rsquo;t turn off the stove.</li>
           </ul>
-          <div className="mt-5 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
             {mode === 'account' ? (
               <Link to={`/app/households/${householdId}?tab=consent`} className="inline-flex min-h-12 items-center rounded-md bg-primary px-5 font-bold text-on-primary no-underline">
                 Open the family app
@@ -325,14 +347,32 @@ export default function SetupPage() {
         >
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             <div className="grid grid-cols-1 content-start gap-4">
-              <TextField label="Code on the sticker" placeholder="ABCD-2345" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} hint="Letters and numbers, like ABCD-2345." autoComplete="off" />
+              <TextField
+                label="Code on the sticker"
+                placeholder="ABCD-2345"
+                value={code}
+                onChange={(e) => setCode(formatCode(e.target.value))}
+                hint={
+                  codeOk ? (
+                    <span className="inline-flex items-center gap-1.5 font-bold text-ok">
+                      <Icon name="checkCircle" size={18} /> That looks like a StillHot code
+                    </span>
+                  ) : (
+                    'Letters and numbers, like ABCD-2345.'
+                  )
+                }
+                autoComplete="off"
+                autoCapitalize="characters"
+                spellCheck={false}
+                className="[&_input]:font-mono [&_input]:text-[1.15rem] [&_input]:tracking-[0.12em]"
+              />
               <CameraScan onCode={(c) => setCode(c.toUpperCase())} />
               <Button variant="secondary" icon="sparkle" onClick={() => void getSimDevice()} loading={busy}>
                 No device? Use a simulated one
               </Button>
             </div>
             {sticker ? (
-              <figure className="flex flex-col items-center gap-2 rounded-lg border-2 border-dashed border-border-strong p-4">
+              <figure className="page-enter flex flex-col items-center gap-2 rounded-lg border-2 border-dashed border-primary/40 bg-primary-soft/40 p-4">
                 <img src={sticker.qr} alt={`QR code for simulated StillHot ${sticker.serial}`} className="h-44 w-44 rounded-md bg-white p-1" />
                 <figcaption className="text-center">
                   <span className="block font-mono text-[1.3rem] font-bold tracking-widest">{sticker.code}</span>
@@ -340,8 +380,13 @@ export default function SetupPage() {
                 </figcaption>
               </figure>
             ) : (
-              <div className="flex items-center justify-center rounded-lg bg-surface-2 p-6 text-center text-muted">
-                <span><Icon name="qr" size={48} className="mx-auto mb-2" />The sticker is on the back, next to the adhesive pad.</span>
+              <div className="flex items-center justify-center rounded-lg border-2 border-dashed border-border bg-surface-2 p-6 text-center text-muted">
+                <span>
+                  <span className="mx-auto mb-3 inline-flex h-20 w-20 items-center justify-center rounded-2xl bg-surface shadow-1">
+                    <Icon name="qr" size={44} />
+                  </span>
+                  <span className="block">The sticker is on the back, next to the adhesive pad.</span>
+                </span>
               </div>
             )}
           </div>

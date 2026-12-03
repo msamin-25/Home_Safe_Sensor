@@ -118,7 +118,7 @@ export function StateDiagram({ current, from, transitionAt }: { current: State; 
               fill="none"
               markerEnd={active ? 'url(#arrow-hot)' : 'url(#arrow)'}
               className={active && !reduce ? 'edge-draw' : undefined}
-              opacity={active ? 1 : 0.7}
+              opacity={active ? 1 : 0.5}
             />
           );
         })}
@@ -146,7 +146,7 @@ export function StateDiagram({ current, from, transitionAt }: { current: State; 
                   transition={{ duration: 0.22 }}
                 />
               )}
-              <rect x={n.x} y={n.y} width={W} height={H} rx="12" fill={isNow ? bg : 'var(--surface)'} stroke={isNow ? fg : 'var(--border-strong)'} strokeWidth={isNow ? 2.5 : 1.5} />
+              <rect x={n.x} y={n.y} width={W} height={H} rx="12" fill={isNow ? bg : 'var(--surface)'} stroke={isNow ? fg : 'var(--border-strong)'} strokeWidth={isNow ? 2.5 : 1.5} style={{ transition: 'fill 200ms, stroke 200ms' }} />
               <text x={n.x + W / 2} y={n.y + (isNow ? 21 : 29)} textAnchor="middle" fontSize="15" fontWeight="700" fill={isNow ? fg : 'var(--text)'}>
                 {n.short}
               </text>

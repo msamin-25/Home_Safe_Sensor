@@ -81,9 +81,14 @@ function DeviceTab() {
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
       <div className="grid grid-cols-1 content-start gap-3">
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-border bg-[#ece5d9]">
+        <div className="stage relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-border shadow-1">
           {manifest && gl ? (
-            <Viewer3D ref={viewer} manifest={manifest} explode={explode} selected={selected} onSelect={setSelected} />
+            <>
+              <Viewer3D ref={viewer} manifest={manifest} explode={explode} selected={selected} onSelect={setSelected} />
+              <span className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-border bg-surface/90 px-3 py-1 text-[0.8rem] font-bold text-muted shadow-1 backdrop-blur" aria-hidden>
+                <Icon name="hand" size={15} /> Drag to rotate · scroll to zoom
+              </span>
+            </>
           ) : manifest && !gl ? (
             <div className="flex h-full items-center justify-center p-6 text-center text-muted">3D needs WebGL, which isn&rsquo;t available here. The parts list and costs still work.</div>
           ) : (
@@ -115,7 +120,10 @@ function DeviceTab() {
                   type="button"
                   aria-pressed={selected === p.id}
                   onClick={() => setSelected(p.id)}
-                  className={cn('inline-flex min-h-12 items-center gap-2 rounded-full border-2 px-3 font-bold', selected === p.id ? 'border-primary bg-primary-soft text-primary' : 'border-border bg-surface')}
+                  className={cn(
+                    'inline-flex min-h-12 items-center gap-2 rounded-full border-2 px-3 font-bold transition-[background-color,border-color,transform] duration-[var(--motion-fast)] active:scale-[0.97]',
+                    selected === p.id ? 'border-primary bg-primary-soft text-primary' : 'border-border bg-surface hover:border-primary/50',
+                  )}
                 >
                   <span className="h-3.5 w-3.5 rounded-full border border-border-strong" style={{ background: p.color }} aria-hidden />
                   {p.label}
@@ -125,8 +133,11 @@ function DeviceTab() {
           </ul>
         </nav>
         {part ? (
-          <Card aria-live="polite">
-            <h3 className="text-[1.25rem]">{part.label}</h3>
+          <Card key={part.id} aria-live="polite" className="page-enter">
+            <h3 className="flex items-center gap-2.5 text-[1.25rem]">
+              <span className="h-4 w-4 rounded-full border border-border-strong" style={{ background: part.color }} aria-hidden />
+              {part.label}
+            </h3>
             <p className="mt-1">{part.role}</p>
             <p className="mt-2 text-[0.9rem] text-muted">Size ≈ {part.bbox_mm.join(' × ')} mm</p>
             <div className="mt-4">

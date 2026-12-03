@@ -5,7 +5,7 @@
  */
 import { useQuery } from '@tanstack/react-query';
 import { Link, Route, Routes, useParams, useSearchParams } from 'react-router';
-import { Button, Callout, Card, CardHeader, ErrorState, Icon, OfflineState, SimulatedBadge, Skeleton, StatusPill, Tabs } from '@/components/ui';
+import { Button, Callout, Card, CardHeader, ErrorState, Icon, OfflineState, SimulatedBadge, Skeleton, StatusPill, Tabs, cn, type IconName } from '@/components/ui';
 import { backendAvailable, DEMO_MODE, useAuth, type HouseholdOut } from '@/lib/api';
 import { possessive } from '@/lib/format';
 import { AlertBanner } from './AlertBanner';
@@ -15,13 +15,14 @@ import { Login } from './Login';
 import { Recipients } from './Recipients';
 import { Timeline } from './Timeline';
 import { WeeklySummary } from './WeeklySummary';
-import { useActiveAlerts, useDevices, useEvents, useHousehold, useHouseholds, useLiveHousehold, useMembers, useTestAlert } from './api';
+import { useActiveAlerts, useDevices, useEvents, useHousehold, useHouseholds, useLiveHousehold, useMembers, useSummary, useTestAlert } from './api';
 
 function HouseholdList() {
   const q = useHouseholds();
   const setToken = useAuth((s) => s.setToken);
   return (
-    <div className="container-page max-w-4xl py-8">
+    <div className="container-page max-w-4xl py-6 sm:py-8">
+      {DEMO_MODE ? <DemoNote /> : null}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1>Hi Amina</h1>
@@ -31,7 +32,7 @@ function HouseholdList() {
           Sign out
         </Button>
       </div>
-      <div className="mt-6 grid grid-cols-1 gap-4">
+      <div className="mt-6 grid grid-cols-1 gap-3">
         {q.isLoading ? <Skeleton className="h-28" label="Loading households" /> : null}
         {q.isError ? <ErrorState onRetry={() => void q.refetch()} /> : null}
         {q.data?.map((h) => <HouseholdCard key={h.id} h={h} />)}
@@ -54,10 +55,10 @@ function HouseholdList() {
 
 function HouseholdCard({ h }: { h: HouseholdOut }) {
   return (
-    <Link to={`/app/households/${h.id}`} className="block rounded-lg no-underline">
-      <Card className="transition-colors hover:border-primary">
+    <Link to={`/app/households/${h.id}`} className="group block rounded-lg no-underline">
+      <Card interactive className={cn(h.status === 'attention' && 'border-heat-3/50')}>
         <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-primary">
+          <span className={cn('inline-flex h-12 w-12 items-center justify-center rounded-full', h.status === 'attention' ? 'bg-heat-3-soft text-heat-3' : 'bg-primary-soft text-primary')}>
             <Icon name="home" />
           </span>
           <div className="min-w-0 flex-1">
@@ -68,20 +69,61 @@ function HouseholdCard({ h }: { h: HouseholdOut }) {
             </p>
           </div>
           <StatusPill status={h.status} size="lg" />
-          <Icon name="chevronRight" className="text-muted" />
+          <Icon name="chevronRight" className="text-muted transition-transform duration-[var(--motion)] group-hover:translate-x-1" />
         </div>
       </Card>
     </Link>
   );
 }
 
-function TodayTab({ household }: { household: HouseholdOut }) {
+function AtAGlance({ householdId, onMore }: { householdId: number; onMore: () => void }) {
+  const q = useSummary(householdId);
+  const stats: Array<[string, number | undefined, IconName, string]> = [
+    ['Cooking sessions', q.data?.cooking_sessions, 'pot', 'text-heat-1 bg-heat-1-soft'],
+    ['Kitchen chimes', q.data?.chimes, 'chime', 'text-heat-3 bg-heat-3-soft'],
+    ['Family alerts', q.data?.family_alerts, 'phone', 'text-heat-4 bg-heat-4-soft'],
+    ['False alarms', q.data?.false_alarms, 'info', 'text-info bg-info-soft'],
+  ];
+  return (
+    <Card>
+      <CardHeader
+        title="This week at a glance"
+        action={
+          <Button size="sm" variant="ghost" iconRight="chevronRight" onClick={onMore}>
+            Weekly email
+          </Button>
+        }
+      />
+      {q.isLoading ? <Skeleton className="h-28" label="Loading this week" /> : null}
+      {q.data ? (
+        <>
+          <dl className="grid grid-cols-2 gap-2.5">
+            {stats.map(([k, v, icon, tone]) => (
+              <div key={k} className="relative min-h-[4.25rem] rounded-md border border-border/70 bg-surface-2 py-3 pl-[3.6rem] pr-3">
+                <dt className="text-[0.82rem] leading-tight text-muted">
+                  <span className={cn('absolute left-3 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full', tone)} aria-hidden>
+                    <Icon name={icon} size={18} />
+                  </span>
+                  {k}
+                </dt>
+                <dd className="text-[1.35rem] font-bold leading-tight tabular">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-3 text-[0.95rem] text-muted">{q.data.headline}</p>
+        </>
+      ) : null}
+    </Card>
+  );
+}
+
+function TodayTab({ household, onSummary }: { household: HouseholdOut; onSummary: () => void }) {
   const devices = useDevices(household.id);
   const events = useEvents(household.id);
   const test = useTestAlert(household.id);
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_1.2fr]">
-      <div className="grid grid-cols-1 content-start gap-4">
+      <div className="grid grid-cols-1 content-start gap-4 lg:sticky lg:top-24 lg:self-start">
         {devices.isLoading ? <Skeleton className="h-40" label="Loading devices" /> : null}
         {devices.isError ? <ErrorState onRetry={() => void devices.refetch()} /> : null}
         {devices.data?.map((d) => <DeviceCard key={d.id} device={d} onTest={() => test.mutate(d.id)} testing={test.isPending} />)}
@@ -93,6 +135,7 @@ function TodayTab({ household }: { household: HouseholdOut }) {
         {devices.data?.length === 0 ? (
           <Callout tone="info" title="No StillHot here yet" action={<Link to="/setup">Set one up (5 minutes)</Link>} />
         ) : null}
+        <AtAGlance householdId={household.id} onMore={onSummary} />
       </div>
       <Card>
         <CardHeader title="What happened" subtitle="Cooking events in plain language. No minute-by-minute tracking." />
@@ -147,6 +190,7 @@ function HouseholdView() {
   const h = household.data;
   return (
     <div className="container-page max-w-6xl py-6 sm:py-8">
+      {DEMO_MODE ? <DemoNote /> : null}
       <Link to="/app" className="inline-flex min-h-12 items-center gap-1 font-bold no-underline">
         <Icon name="chevronLeft" size={18} /> All households
       </Link>
@@ -154,7 +198,7 @@ function HouseholdView() {
         <h1 className="mr-auto">{h.name}</h1>
         <SimulatedBadge label="Simulated devices" />
         <span className="inline-flex items-center gap-1.5 text-[0.9rem] font-bold text-muted" aria-live="polite">
-          <span className={live === 'open' ? 'h-2.5 w-2.5 rounded-full bg-ok' : 'h-2.5 w-2.5 rounded-full bg-slate'} aria-hidden />
+          <span className={live === 'open' ? 'ping-dot h-2.5 w-2.5 rounded-full bg-ok text-ok' : 'h-2.5 w-2.5 rounded-full bg-slate'} aria-hidden />
           {live === 'open' ? 'Live' : 'Reconnecting…'}
         </span>
       </div>
@@ -170,7 +214,7 @@ function HouseholdView() {
         value={tab}
         onValueChange={(v) => setParams(v === 'today' ? {} : { tab: v })}
         items={[
-          { value: 'today', label: 'Today', content: <TodayTab household={h} /> },
+          { value: 'today', label: 'Today', content: <TodayTab household={h} onSummary={() => setParams({ tab: 'summary' })} /> },
           {
             value: 'people',
             label: 'People & order',
@@ -196,12 +240,10 @@ function HouseholdView() {
 /** Shown on the static web build, where the family app runs on a recording in the browser. */
 function DemoNote() {
   return (
-    <div className="container-page pt-6">
-      <Callout tone="simulated" title="Online demo">
-        Fictional households, recorded from the StillHot backend and replayed in your browser. Nothing you do here is sent anywhere, and reloading
-        the page starts the demo over.
-      </Callout>
-    </div>
+    <Callout tone="simulated" title="Online demo" className="mb-5 py-3">
+      Fictional households, recorded from the StillHot backend and replayed in your browser. Nothing you do here is sent anywhere, and reloading the
+      page starts the demo over.
+    </Callout>
   );
 }
 
@@ -212,13 +254,10 @@ export default function DashboardPage() {
   if (DEMO_MODE) {
     if (!token) return <Login />;
     return (
-      <>
-        <DemoNote />
-        <Routes>
-          <Route index element={<HouseholdList />} />
-          <Route path="households/:id" element={<HouseholdView />} />
-        </Routes>
-      </>
+      <Routes>
+        <Route index element={<HouseholdList />} />
+        <Route path="households/:id" element={<HouseholdView />} />
+      </Routes>
     );
   }
   if (health.isLoading) return <div className="container-page py-10"><Skeleton className="h-64" label="Checking the connection" /></div>;

@@ -24,6 +24,8 @@
   --target-min: 48px; /* touch targets */
   --shadow-1: 0 1px 2px rgb(42 36 29 / 0.06), 0 2px 8px rgb(42 36 29 / 0.06);
   --shadow-2: 0 2px 6px rgb(42 36 29 / 0.08), 0 12px 32px rgb(42 36 29 / 0.10);
+  --shadow-3: 0 4px 10px rgb(42 36 29 / 0.08), 0 22px 48px -8px rgb(42 36 29 / 0.18);
+  --glow-primary: 0 0 0 6px rgb(31 95 91 / 0.12);
 
   /* --- motion (all state transitions < 250 ms) -------------------------- */
   --motion-fast: 120ms;
@@ -71,6 +73,12 @@
   --chart-presence: #2f6b3b;
   --chart-grid: #e7dfd2;
 
+  /* atmosphere: soft washes behind hero areas and the 3D stage */
+  --wash-warm: rgb(245 185 91 / 0.16);
+  --wash-cool: rgb(31 95 91 / 0.10);
+  --stage-1: #f3ede3;
+  --stage-2: #e4dbcc;
+
   color-scheme: light;
 }
 
@@ -113,8 +121,15 @@
   --chart-presence: #94d3a0;
   --chart-grid: #3a3129;
 
+  --wash-warm: rgb(245 194 107 / 0.08);
+  --wash-cool: rgb(143 216 207 / 0.07);
+  --stage-1: #3a3129;
+  --stage-2: #201b16;
+
   --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
   --shadow-2: 0 8px 28px rgb(0 0 0 / 0.45);
+  --shadow-3: 0 10px 24px rgb(0 0 0 / 0.4), 0 24px 56px -8px rgb(0 0 0 / 0.55);
+  --glow-primary: 0 0 0 6px rgb(143 216 207 / 0.14);
   color-scheme: dark;
 }
 

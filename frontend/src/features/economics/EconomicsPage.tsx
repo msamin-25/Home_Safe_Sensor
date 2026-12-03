@@ -4,7 +4,7 @@
  */
 import { useMemo, useState } from 'react';
 import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { Badge, Button, Callout, Card, CardHeader, EstimateBadge, Icon, Slider, Switch, TextField } from '@/components/ui';
+import { Badge, Button, Callout, Card, CardHeader, EstimateBadge, Icon, Slider, Switch, TextField, cn } from '@/components/ui';
 import { money } from '@/lib/format';
 import { TIERS, type Tier } from '../hardware/bom';
 import { byVolume, compute, DEFAULT_INPUTS, type EconInputs } from './model';
@@ -24,6 +24,19 @@ function Num({ label, value, onChange, step = 0.5, min = 0, prefix, suffix }: { 
 }
 
 const fmtRatio = (r: number) => (Number.isFinite(r) ? `${r.toFixed(2)}×` : '∞');
+
+/** Ratio vs the scaling-ready line. Decorative: the number and badge beside it carry the meaning. */
+function RatioMeter({ ratio, threshold }: { ratio: number; threshold: number }) {
+  const max = Math.max(4, threshold * 1.6);
+  const pct = Number.isFinite(ratio) ? Math.min(100, Math.max(0, (ratio / max) * 100)) : 100;
+  const line = (threshold / max) * 100;
+  return (
+    <div className="relative mb-3 mt-2 h-2.5 rounded-full bg-surface-3" aria-hidden>
+      <div className={cn('h-full rounded-full transition-[width,background-color] duration-[var(--motion)]', ratio >= threshold ? 'bg-ok' : 'bg-heat-2')} style={{ width: `${pct}%` }} />
+      <span className="absolute -bottom-1.5 -top-1.5 w-0.5 rounded-full bg-text" style={{ left: `${line}%` }} />
+    </div>
+  );
+}
 
 export default function EconomicsPage() {
   const [i, setI] = useState<EconInputs>(DEFAULT_INPUTS);
@@ -127,18 +140,19 @@ export default function EconomicsPage() {
         <div className="grid grid-cols-1 content-start gap-5 xl:sticky xl:top-24">
           <Card>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="rounded-lg bg-surface-2 p-4">
+              <div className="rounded-lg border border-border/70 bg-surface-2 p-4">
                 <p className="font-bold text-muted">Contribution margin per unit</p>
                 <p className={`mt-1 text-[2.2rem] font-bold tabular ${b.cm >= 0 ? 'text-ok' : 'text-heat-3'}`} data-testid="cm">
                   {money(b.cm)}
                 </p>
                 <p className="text-[0.9rem] text-muted">Blended across channels · est.</p>
               </div>
-              <div className="rounded-lg bg-surface-2 p-4" aria-live="polite">
+              <div className="rounded-lg border border-border/70 bg-surface-2 p-4" aria-live="polite">
                 <p className="font-bold text-muted">CM : CAC</p>
                 <p className="mt-1 text-[2.2rem] font-bold tabular" data-testid="ratio">
                   {fmtRatio(r.ratio)}
                 </p>
+                <RatioMeter ratio={r.ratio} threshold={i.scalingThreshold} />
                 {r.scalingReady ? (
                   <Badge tone="ok" icon="checkCircle">Scaling-ready (≥ {i.scalingThreshold.toFixed(1)}×)</Badge>
                 ) : (

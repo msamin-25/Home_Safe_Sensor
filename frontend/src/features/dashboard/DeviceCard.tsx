@@ -7,8 +7,11 @@ export function DeviceCard({ device, onTest, testing }: { device: DeviceOut; onT
     <Card as="article" aria-label={`${device.name}: ${device.status_label}`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="flex items-center gap-2 text-[1.15rem]">
-            <Icon name="sensor" className="text-primary" /> {device.name}
+          <h3 className="flex items-center gap-2.5 text-[1.15rem]">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary-soft text-primary" aria-hidden>
+              <Icon name="sensor" />
+            </span>
+            {device.name}
           </h3>
           <p className="mt-1 text-[0.95rem] text-muted">
             {device.last_seen_at ? `Checked in ${relativeTime(device.last_seen_at)}` : 'Not connected yet'}
@@ -26,7 +29,7 @@ export function DeviceCard({ device, onTest, testing }: { device: DeviceOut; onT
         </Badge>
       </div>
       {onTest ? (
-        <button type="button" onClick={onTest} disabled={testing} className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-md px-1 font-bold text-primary underline-offset-4 hover:underline disabled:opacity-60">
+        <button type="button" onClick={onTest} disabled={testing} className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-md border-2 border-border px-4 font-bold text-primary transition-colors hover:border-primary/50 hover:bg-primary-soft disabled:opacity-60">
           <Icon name="bell" size={18} /> {testing ? 'Sending a test message…' : 'Send a test message'}
         </button>
       ) : null}

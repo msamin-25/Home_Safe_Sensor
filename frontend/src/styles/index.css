@@ -39,6 +39,7 @@
   --radius-lg: var(--radius-lg);
   --shadow-1: var(--shadow-1);
   --shadow-2: var(--shadow-2);
+  --shadow-3: var(--shadow-3);
 }
 
 @layer base {
@@ -60,6 +61,12 @@
     line-height: 1.2;
     font-weight: 700;
     letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
   }
   h1 {
     font-size: 2rem;
@@ -86,6 +93,21 @@
   }
   ::selection {
     background: var(--primary-soft);
+  }
+  kbd {
+    display: inline-flex;
+    align-items: center;
+    min-width: 1.6em;
+    justify-content: center;
+    padding: 0.05em 0.45em;
+    border: 1px solid var(--border-strong);
+    border-bottom-width: 2px;
+    border-radius: 6px;
+    background: var(--surface);
+    font-family: var(--font-sans);
+    font-size: 0.82em;
+    font-weight: 700;
+    color: var(--text);
   }
   button,
   [role='button'],
@@ -123,6 +145,70 @@
   .tabular {
     font-variant-numeric: tabular-nums;
   }
+  /* Interactive surfaces lift slightly on hover; the border picks up the action colour. */
+  .card-hover {
+    transition:
+      transform var(--motion) var(--ease),
+      box-shadow var(--motion) var(--ease),
+      border-color var(--motion) var(--ease),
+      background-color var(--motion) var(--ease);
+  }
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-3);
+    border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+  }
+  .card-hover:active {
+    transform: translateY(0);
+  }
+  /* Route and step changes ease in (static for reduced-motion users). */
+  .page-enter {
+    animation: page-enter var(--motion-slow) var(--ease) both;
+  }
+  .hero-wash {
+    background:
+      radial-gradient(60% 55% at 85% 20%, var(--wash-warm), transparent 70%),
+      radial-gradient(50% 60% at 5% 0%, var(--wash-cool), transparent 70%);
+  }
+  .stage {
+    background: radial-gradient(120% 90% at 50% 25%, var(--stage-1), var(--stage-2));
+  }
+  .shimmer {
+    background: linear-gradient(90deg, var(--surface-3) 0%, var(--surface-2) 50%, var(--surface-3) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+  /* A soft halo that breathes: draws the eye without alarming. */
+  .breathe {
+    position: relative;
+  }
+  .breathe::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 999px;
+    border: 2px solid currentColor;
+    opacity: 0;
+    animation: breathe 2.4s var(--ease) infinite;
+  }
+  .ping-dot {
+    position: relative;
+  }
+  .ping-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: currentColor;
+    animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  .progress-fill {
+    transform-origin: left center;
+    animation: progress-fill linear forwards;
+  }
+  .steam {
+    animation: steam 2.4s ease-in-out infinite;
+  }
   .edge-draw {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
@@ -133,6 +219,59 @@
 @keyframes edge-draw {
   to {
     stroke-dashoffset: 0;
+  }
+}
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes breathe {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.85);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+@keyframes progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes steam {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: translateY(2px);
+  }
+  50% {
+    opacity: 0.6;
+    transform: translateY(-3px);
+  }
+}
+@keyframes sense {
+  to {
+    stroke-dashoffset: -20;
   }
 }
 

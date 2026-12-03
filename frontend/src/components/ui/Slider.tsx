@@ -37,13 +37,13 @@ export function Slider({ label, value, onChange, min, max, step = 1, format, hin
         onValueChange={(v) => onChange(v[0])}
         aria-labelledby={id}
       >
-        <RSlider.Track className="relative h-2.5 grow rounded-full bg-surface-3">
+        <RSlider.Track className="relative h-2.5 grow overflow-hidden rounded-full bg-surface-3">
           <RSlider.Range className="absolute h-full rounded-full bg-primary" />
         </RSlider.Track>
         <RSlider.Thumb
           aria-valuetext={text}
           aria-labelledby={id}
-          className="block h-7 w-7 rounded-full border-[3px] border-primary bg-surface shadow-1 transition-transform hover:scale-105"
+          className="block h-7 w-7 cursor-grab rounded-full border-[3px] border-primary bg-surface shadow-1 transition-[transform,box-shadow] duration-[var(--motion-fast)] hover:scale-110 hover:shadow-[var(--glow-primary)] active:scale-110 active:cursor-grabbing"
         />
       </RSlider.Root>
       {hint ? <p className="text-[0.85rem] text-muted">{hint}</p> : null}

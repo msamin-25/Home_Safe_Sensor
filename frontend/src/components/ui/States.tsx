@@ -5,7 +5,7 @@ import { Icon, type IconName } from './Icon';
 
 export function Skeleton({ className, label = 'Loading' }: { className?: string; label?: string }) {
   return (
-    <div role="status" aria-live="polite" className={cn('animate-pulse rounded-md bg-surface-3', className)}>
+    <div role="status" aria-live="polite" className={cn('shimmer rounded-md', className)}>
       <span className="sr-only">{label}…</span>
     </div>
   );

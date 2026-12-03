@@ -97,11 +97,11 @@ export const Viewer3D = forwardRef<ViewerHandle, { manifest: Manifest; explode: 
     <Canvas
       camera={{ position: [11, -7, -19], fov: 38, near: 0.1, far: 200 }}
       dpr={[1, 2]}
+      gl={{ alpha: true, antialias: true }}
       onPointerMissed={() => onSelect(null)}
       aria-label="3D model of the StillHot device. Use the parts list to select parts."
       role="img"
     >
-      <color attach="background" args={['#ece5d9']} />
       <ambientLight intensity={0.65} />
       <directionalLight position={[8, 12, 10]} intensity={1.3} />
       <directionalLight position={[-6, -8, -4]} intensity={0.45} />

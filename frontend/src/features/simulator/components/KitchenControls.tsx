@@ -1,4 +1,4 @@
-import { Button, SelectField, Slider, Switch } from '@/components/ui';
+import { Button, SelectField, Slider, Switch, cn } from '@/components/ui';
 import { BURNER_NAMES, type Place, type Stove } from '../engine/kitchen';
 import { useSim } from '../engine/store';
 
@@ -38,14 +38,14 @@ export function KitchenControls() {
       </SelectField>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {BURNER_NAMES.map((name, i) => (
-          <fieldset key={name} className="rounded-md border border-border p-3">
+          <fieldset key={name} className={cn('rounded-md border p-3 transition-colors duration-[var(--motion)]', world.burners[i] > 0 ? 'border-heat-1/40 bg-heat-1-soft/40' : 'border-border')}>
             <legend className="px-1 font-bold">{name} burner</legend>
             <Slider label="Heat" min={0} max={10} value={world.burners[i]} onChange={(v) => setBurner(i, v)} format={(v) => (v === 0 ? 'Off' : `${v} of 10`)} />
             <Switch label="Pot on it" checked={world.pots[i]} onCheckedChange={() => togglePot(i)} />
           </fieldset>
         ))}
       </div>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2">
         <SelectField label="Oven" value={world.oven} onChange={(e) => setWorld({ oven: e.target.value as 'off' | 'on' | 'open' })}>
           <option value="off">Off</option>
           <option value="on">On, door closed</option>
