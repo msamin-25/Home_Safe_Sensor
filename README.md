@@ -51,8 +51,9 @@ projects). Every page works there:
 
 1. Sign in at [vercel.com](https://vercel.com) with GitHub. The Hobby plan is free.
 2. **Add New → Project**, then import this repository.
-3. Leave **Root Directory** as `./` and don't add environment variables. [`vercel.json`](vercel.json) already sets
-   the install and build commands, the `frontend/dist` output, the page-refresh routing and the security headers.
+3. Set **Root Directory** to `frontend` and keep **Include files outside the root directory** on (the app imports
+   the golden vectors from `shared/`). Don't add environment variables. [`frontend/vercel.json`](frontend/vercel.json)
+   already sets the install and build commands, the `dist` output, the page-refresh routing and the security headers.
 4. Press **Deploy**. Each push to `main` redeploys, and pull requests get their own preview links.
 
 It uses no Vercel functions, databases or paid add-ons, only static files. `make e2e-demo` runs the exact

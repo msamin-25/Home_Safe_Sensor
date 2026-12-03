@@ -10,3 +10,10 @@
 /.venv/
 /.data/
 node_modules/
+# Local build output and test reports (Vercel builds its own)
+/frontend/dist/
+/frontend/storybook-static/
+/frontend/test-results*/
+/frontend/playwright-report*/
+.env
+.env.*

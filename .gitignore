@@ -34,3 +34,6 @@ frontend/playwright-report-demo/
 hardware/enclosure/out/
 
 .DS_Store
+
+# Vercel CLI project link (local)
+.vercel/
