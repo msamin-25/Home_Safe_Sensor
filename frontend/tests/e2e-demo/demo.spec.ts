@@ -45,7 +45,6 @@ test.describe('every route loads directly (static hosting with an SPA fallback)'
     ['/app', 'Family app'],
     ['/setup', 'Set up StillHot'],
     ['/hardware', 'Hardware explorer'],
-    ['/economics', 'Economics calculator'],
     ['/privacy', 'Privacy, in plain language'],
     ['/no-such-page', 'Page not found'],
   ];

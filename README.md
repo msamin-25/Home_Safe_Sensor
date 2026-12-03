@@ -34,14 +34,13 @@ In a second terminal, `make sim` makes the dashboard come alive: three simulated
 2. Watch the chime, then **Amina's phone** gets the message. Tap **Acknowledge**.
 3. Open **Journeys → Amina** and scroll the storyboard (press *Play this moment* on the clips).
 4. Open **Hardware**, drag to rotate the 3D device, click parts for their cost at each volume.
-5. Open **Economics** and change the price, volume and channel mix.
 
 ## Online demo on Vercel (free)
 
 The web app deploys as a **static site**, with no server, on Vercel's free Hobby plan (for personal, non-commercial
 projects). Every page works there:
 
-- The simulator, journeys, hardware explorer, economics and setup preview run in the browser, as they do locally.
+- The simulator, journeys, hardware explorer and setup preview run in the browser, as they do locally.
 - The family app (`/app`) runs on a recording of the real backend, replayed in the browser. The recording is a
   fictional week for the three demo households, with a live alert at Dad's place that you can reply to. See
   [ADR 0010](docs/adr/0010-static-online-demo.md).
@@ -80,7 +79,7 @@ flowchart LR
   SIM["Simulator: virtual devices<br/>same shared detector"] --> B
   B --> DB[(Postgres / SQLite)]
   B -- Web Push · email · SMS stub --> P["Family phones"]
-  B -- WebSocket --> W["Web app: simulator · journeys<br/>family app · setup · hardware · economics"]
+  B -- WebSocket --> W["Web app: simulator · journeys<br/>family app · setup · hardware"]
 ```
 
 ## Screenshots
@@ -90,8 +89,6 @@ flowchart LR
 | ![Journeys](docs/screenshots/journeys.png) | ![Family app](docs/screenshots/dashboard.png) |
 | **Setup: mounting guide** | **Hardware explorer** |
 | ![Setup](docs/screenshots/setup.png) | ![Hardware](docs/screenshots/hardware.png) |
-| **Economics** | |
-| ![Economics](docs/screenshots/economics.png) | |
 
 ## Tests and quality
 
@@ -146,7 +143,7 @@ Other targets: `make enclosure` (regenerate STL/STEP), `make vectors`, `make fir
 
 | Simulated | Kitchen physics and sensor readings in the simulator; virtual devices; the signal meter in setup. Labelled "Simulated" in the UI. |
 | --- | --- |
-| Estimated | Every BOM price (CAD, Nov 2026, not quotes), every detection threshold, the power budget, every economics number ("directional estimate"). |
+| Estimated | Every BOM price (CAD, Nov 2026, not quotes), every detection threshold, the power budget. |
 | Stubbed | SMS (logs only, interface ready). Email prints to the console unless a dev SMTP server is set. Web Push is real once VAPID keys are set (`make vapid` prints a pair for `.env`). |
 | Not claimed | Any certification (see the roadmap). That StillHot catches everything. |
 

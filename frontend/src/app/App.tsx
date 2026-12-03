@@ -13,7 +13,6 @@ const JourneysPage = lazy(() => import('@/features/journeys/JourneysPage'));
 const DashboardPage = lazy(() => import('@/features/dashboard/DashboardPage'));
 const SetupPage = lazy(() => import('@/features/setup/SetupPage'));
 const HardwarePage = lazy(() => import('@/features/hardware/HardwarePage'));
-const EconomicsPage = lazy(() => import('@/features/economics/EconomicsPage'));
 const PrivacyPage = lazy(() => import('./PrivacyPage'));
 
 export const queryClient = new QueryClient({
@@ -52,7 +51,6 @@ export function App() {
               <Route path="app/*" element={<Suspense fallback={<PageFallback />}><DashboardPage /></Suspense>} />
               <Route path="setup" element={<Suspense fallback={<PageFallback />}><SetupPage /></Suspense>} />
               <Route path="hardware" element={<Suspense fallback={<PageFallback />}><HardwarePage /></Suspense>} />
-              <Route path="economics" element={<Suspense fallback={<PageFallback />}><EconomicsPage /></Suspense>} />
               <Route path="privacy" element={<Suspense fallback={<PageFallback />}><PrivacyPage /></Suspense>} />
               <Route path="*" element={<NotFound />} />
             </Route>

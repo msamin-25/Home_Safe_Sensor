@@ -271,7 +271,7 @@
    },
    "explorerPart": "shell",
    "priceStatus": "estimate 2026-11, not a quote",
-   "notes": "Moulded tiers exclude tooling (est. 15,000 one-time, see economics)."
+   "notes": "Moulded tiers exclude tooling (est. 15,000 one-time)."
   },
   {
    "id": "gasket",
@@ -339,7 +339,7 @@
    },
    "explorerPart": "none",
    "priceStatus": "estimate 2026-11, not a quote",
-   "notes": "Kept separate in the economics calculator."
+   "notes": "Shown separately in the totals below."
   }
  ]
 }

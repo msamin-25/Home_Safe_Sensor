@@ -11,7 +11,6 @@ const NAV: Array<{ to: string; label: string; icon: IconName }> = [
   { to: '/app', label: 'Family app', icon: 'users' },
   { to: '/setup', label: 'Set up', icon: 'qr' },
   { to: '/hardware', label: 'Hardware', icon: 'cube' },
-  { to: '/economics', label: 'Economics', icon: 'chart' },
 ];
 
 export function Logo({ className }: { className?: string }) {

@@ -36,7 +36,6 @@ flowchart LR
     D["Caregiver dashboard"]
     SU["Setup wizard"]
     HW["Hardware explorer"]
-    EC["Economics calculator"]
   end
 
   WS --> D

@@ -1,4 +1,4 @@
-// Convert hardware/bom.csv → src/features/hardware/bom.json (used by the hardware explorer and economics).
+// Convert hardware/bom.csv → src/features/hardware/bom.json (used by the hardware explorer).
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

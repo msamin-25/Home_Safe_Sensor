@@ -21,7 +21,6 @@ const EXPLORE: Array<{ to: string; icon: IconName; title: string; body: string }
   { to: '/app', icon: 'users', title: 'Family app', body: 'The caregiver dashboard: calm status, plain-language timeline, one-tap replies.' },
   { to: '/setup', icon: 'qr', title: 'Setup in 5 minutes', body: 'Scan, name, mount, invite, test. Try it with a simulated device.' },
   { to: '/hardware', icon: 'cube', title: 'Hardware explorer', body: 'Rotate the enclosure, see every part, cost and the power budget.' },
-  { to: '/economics', icon: 'chart', title: 'Economics', body: 'Directional unit economics: margin, channels, CAC and scale.' },
 ];
 
 const PROMISES: Array<{ icon: IconName; text: string }> = [
@@ -123,7 +122,7 @@ export default function HomePage() {
           </h2>
           <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {EXPLORE.map((e, k) => (
-              <li key={e.to}>
+              <li key={e.to} className={k === 0 ? 'sm:col-span-2' : undefined}>
                 <Link
                   to={e.to}
                   className={cn(

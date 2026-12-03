@@ -17,7 +17,6 @@ const PAGES: Array<[string, string, string]> = [
   ['family app sign-in', '/app', 'Family app'],
   ['setup', '/setup', 'Set up StillHot'],
   ['hardware', '/hardware', 'Hardware explorer'],
-  ['economics', '/economics', 'Economics calculator'],
   ['privacy', '/privacy', 'Privacy, in plain language'],
   ['not found', '/nope', 'Page not found'],
 ];

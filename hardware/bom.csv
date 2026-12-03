@@ -14,8 +14,8 @@ batteries,2×AAA alkaline (backup),power,Keeps StillHot alive in a power cut / w
 passives,Resistors / capacitors / ESD,electronics,"Pull-ups, dividers, decoupling, ESD on USB",1,Yageo / Murata,0.40,0.20,0.12,0.08,pcb,"estimate 2026-11, not a quote",
 pcb,PCB 2-layer 40×40 mm,electronics,Circuit board,1,PCB fab,5.00,0.90,0.45,0.25,pcb,"estimate 2026-11, not a quote",Prototype price at qty 1.
 assembly,SMT assembly + programming + functional test,manufacturing,Build and test each unit,1,EMS partner,17.00,4.00,1.70,0.95,pcb,"estimate 2026-11, not a quote","Qty 1 = hand assembly estimate. Test runs golden vectors on-device."
-enclosure,Enclosure shell + base (PETG print ≤100; PC/ABS moulded ≥1k),mechanical,Housing with angled sensor window and vents,1,Print farm / moulder,6.00,3.20,1.20,0.45,shell,"estimate 2026-11, not a quote","Moulded tiers exclude tooling (est. 15,000 one-time, see economics)."
+enclosure,Enclosure shell + base (PETG print ≤100; PC/ABS moulded ≥1k),mechanical,Housing with angled sensor window and vents,1,Print farm / moulder,6.00,3.20,1.20,0.45,shell,"estimate 2026-11, not a quote","Moulded tiers exclude tooling (est. 15,000 one-time)."
 gasket,Silicone aperture gasket,mechanical,Keeps grease out of the sensor window,1,Custom,0.30,0.18,0.10,0.06,shell,"estimate 2026-11, not a quote",
 mount,Heat-rated adhesive pad + tilt base,mechanical,Tool-free mounting under the hood,1,3M-class VHB,0.90,0.55,0.35,0.25,base,"estimate 2026-11, not a quote",Rated for under-hood temperatures (to be verified in testing).
 psu,USB-C cable + 5 V wall adapter,accessory,In the box,1,Adapter OEM,6.50,3.80,2.60,2.10,none,"estimate 2026-11, not a quote",Adapter carries its own certification marks.
-packaging,Box + insert + quick-start card,packaging,Retail packaging,1,Packaging supplier,3.50,1.60,0.95,0.70,none,"estimate 2026-11, not a quote",Kept separate in the economics calculator.
+packaging,Box + insert + quick-start card,packaging,Retail packaging,1,Packaging supplier,3.50,1.60,0.95,0.70,none,"estimate 2026-11, not a quote",Shown separately in the totals below.
